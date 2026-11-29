@@ -1,0 +1,17 @@
+[Unit]
+Description=Discounts-TAN Weekly Deal Puller, Roll Optimizer, and Email Dispatch Pipeline
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/discounts-tan
+EnvironmentFile=-/opt/discounts-tan/.env
+ExecStart=/usr/bin/python3 /opt/discounts-tan/python/cli.py run-weekly
+StandardOutput=append:/var/log/discounts-tan-weekly.log
+StandardError=append:/var/log/discounts-tan-weekly.error.log
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

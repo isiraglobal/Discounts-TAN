@@ -1,0 +1,14 @@
+[Unit]
+Description=Run Discounts-TAN Weekly Deals Pipeline Every Sunday Morning
+Requires=discounts-tan.service
+
+[Timer]
+# Fires every Sunday at 06:00 AM local time (when weekly CVS/Walgreens ads drop)
+OnCalendar=Sun *-*-* 06:00:00
+# Ensure jobs missed while VPS was powered down run on reboot
+Persistent=true
+# 5 minute randomized delay to avoid synchronized server traffic spikes
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "wag-colgate",
+    "name": "Colgate Dental Care (2 for $8.00)",
+    "retail": 9.98,
+    "promo": 8.0,
+    "coupon": 3.0,
+    "eb": 4.0,
+    "category": "Oral Care",
+    "store": "walgreens",
+    "items": [
+      "2x Colgate Total or Optic White Toothpaste"
+    ],
+    "coupon_desc": "$3.00 off 2 digital manufacturer coupon (myWalgreens App)",
+    "notes": "Earn $4 Register Rewards when you buy 2."
+  },
+  {
+    "id": "wag-crest",
+    "name": "Crest / Oral-B Dental Care (2 for $8.00)",
+    "retail": 9.58,
+    "promo": 8.0,
+    "coupon": 3.0,
+    "eb": 3.0,
+    "category": "Oral Care",
+    "store": "walgreens",
+    "items": [
+      "2x Crest Pro-Health Toothpaste or Oral-B Toothbrush"
+    ],
+    "coupon_desc": "$3.00 off 2 digital coupon (myWalgreens App)",
+    "notes": "Earn $3 Register Rewards when you buy 2."
+  },
+  {
+    "id": "wag-dawn",
+    "name": "Dawn Dish Soap / Febreze Bundle (4 for $16.00)",
+    "retail": 19.96,
+    "promo": 16.0,
+    "coupon": 3.0,
+    "eb": 5.0,
+    "category": "Household",
+    "store": "walgreens",
+    "items": [
+      "2x Dawn EZ-Squeeze 18oz ($3.99 ea)",
+      "2x Febreze Air Effects ($3.99 ea)"
+    ],
+    "coupon_desc": "$3.00 off digital manufacturer coupon",
+    "notes": "Buy 4 get $5 Register Rewards."
+  },
+  {
+    "id": "wag-bounty",
+    "name": "Charmin / Bounty Essentials (2 for $12.00)",
+    "retail": 15.98,
+    "promo": 12.0,
+    "coupon": 1.0,
+    "eb": 3.0,
+    "category": "Household",
+    "store": "walgreens",
+    "items": [
+      "1x Charmin 6 Mega Roll ($6.00)",
+      "1x Bounty 4 Double Roll ($6.00)"
+    ],
+    "coupon_desc": "$1.00 off digital manufacturer coupon",
+    "notes": "Buy 2 get $3 Walgreens Cash."
+  },
+  {
+    "id": "wag-garnier",
+    "name": "Garnier Fructis Hair Care (2 for $8.00)",
+    "retail": 9.98,
+    "promo": 8.0,
+    "coupon": 3.0,
+    "eb": 4.0,
+    "category": "Hair Care",
+    "store": "walgreens",
+    "items": [
+      "2x Garnier Fructis Shampoo or Conditioner"
+    ],
+    "coupon_desc": "$3.00 off 2 digital coupon in app",
+    "notes": "Buy 2 get $4 Register Rewards."
+  },
+  {
+    "id": "wag-nivea",
+    "name": "Nivea Body Wash 20 oz (2 for $10.00)",
+    "retail": 13.98,
+    "promo": 10.0,
+    "coupon": 2.0,
+    "eb": 5.0,
+    "category": "Personal Care",
+    "store": "walgreens",
+    "items": [
+      "2x Nivea Nourishing Body Wash 20oz ($5.00 each)"
+    ],
+    "coupon_desc": "$2.00 off 2 digital coupon",
+    "notes": "Spend $10 get $5 Walgreens Cash."
+  }
+]

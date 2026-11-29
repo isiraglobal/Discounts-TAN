@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Clearance Arbitrage Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1ec; --surface:#ffffff; --surface2:#f4f6f2; --ink:#182119; --muted:#5a665c;
+    --line:#d3dcd2; --green:#14713a; --green-dark:#0d552a; --green-soft:#e2f1e5;
+    --red:#c8102e; --red-soft:#fdebec; --amber:#9a6200; --amber-soft:#fdf0d5;
+    --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:"Barlow", system-ui, -apple-system, Segoe UI, sans-serif;
+    --cond:"Barlow Condensed","Barlow", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10140f; --surface:#1a201a; --surface2:#222922; --ink:#edf3ec; --muted:#a7b5a8;
+      --line:#354035; --green:#4cc06e; --green-dark:#7ad695; --green-soft:#1d3323;
+      --red:#ff6b7d; --red-soft:#3a1e22; --amber:#f0b84a; --amber-soft:#38300f;
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45}
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 16px 56px}
+  /* header */
+  .top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:14px}
+  h1{font-family:var(--cond);font-size:clamp(2rem,6vw,3.1rem);line-height:.95;letter-spacing:.01em;margin:0;text-transform:uppercase}
+  h1 span{color:var(--green)}
+  .sub{color:var(--muted);max-width:56ch;margin:6px 0 0;font-size:.98rem}
+  .week-badge{font-family:var(--mono);font-size:.82rem;font-weight:700;border:2px solid var(--ink);padding:8px 10px;background:var(--surface);white-space:nowrap}
+  .week-badge b{color:var(--red)}
+  /* tabs */
+  .tabs{display:flex;gap:8px;margin:18px 0 20px;flex-wrap:wrap}
+  .tab{flex:1 1 200px;cursor:pointer;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-family:var(--cond);font-size:1.25rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:10px 14px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .tab small{font-family:var(--mono);font-size:.72rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted)}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+  .tab[aria-selected="true"] small{color:var(--bg);opacity:.75}
+  .tab:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .panel[hidden]{display:none}
+  /* layout */
+  .grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1.5px solid var(--line);padding:18px}
+  .card h2{font-family:var(--cond);font-size:1.45rem;margin:0 0 4px;text-transform:uppercase;letter-spacing:.02em}
+  .card .hint{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  /* form */
+  .field{margin-bottom:13px}
+  .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}
+  .field .help{font-weight:400;color:var(--muted);font-size:.82rem}
+  .money{display:flex;align-items:stretch;border:1.5px solid var(--line);background:var(--surface2)}
+  .money span{display:flex;align-items:center;padding:0 10px;font-family:var(--mono);color:var(--muted);border-right:1.5px solid var(--line)}
+  .money input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:1.05rem;font-weight:600;padding:10px}
+  .money input:focus{outline:none}
+  .money:focus-within{border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
+  .plain input{width:100%;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:var(--mono);font-size:1.05rem;font-weight:600;padding:10px}
+  .btn{cursor:pointer;border:0;font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:1.15rem;padding:11px 18px}
+  .btn-primary{background:var(--green);color:#fff;width:100%}
+  @media (prefers-color-scheme: dark){.btn-primary{color:#0b140d}}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);width:100%;margin-top:8px;font-size:1rem}
+  .formula{font-family:var(--mono);font-size:.76rem;color:var(--muted);background:var(--surface2);border:1px dashed var(--line);padding:10px;margin-top:14px;line-height:1.7;overflow-wrap:anywhere}
+  /* verdict */
+  .verdict{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin-bottom:16px}
+  .stamp{font-family:var(--cond);font-weight:700;font-size:2.6rem;line-height:1;padding:14px 20px;border:4px solid currentColor;text-transform:uppercase;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+  .stamp.buy{color:var(--green);background:var(--green-soft)}
+  .stamp.nobuy{color:var(--red);background:var(--red-soft)}
+  .stamp small{display:block;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.06em}
+  .verdict-meta{flex:1 1 220px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .verdict-meta .chan{font-weight:700;font-size:1.05rem}
+  .verdict-meta .chan span{color:var(--muted);font-weight:500}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+  .stat{background:var(--surface2);border:1.5px solid var(--line);padding:12px}
+  .stat .k{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .stat .v{font-family:var(--mono);font-size:1.35rem;font-weight:700;margin-top:2px}
+  .stat .v.neg{color:var(--red)} .stat .v.pos{color:var(--green)}
+  .stat .d{font-size:.8rem;color:var(--muted)}
+  /* gates */
+  .gates{list-style:none;margin:0;padding:0}
+  .gate{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1.5px solid var(--line);margin-bottom:7px;background:var(--surface)}
+  .gate .mark{font-family:var(--mono);font-weight:700;font-size:.8rem;padding:3px 7px;flex:none;margin-top:1px}
+  .gate.pass .mark{background:var(--green-soft);color:var(--green)}
+  .gate.fail .mark{background:var(--red-soft);color:var(--red)}
+  .gate .gname{font-weight:600;font-size:.95rem}
+  .gate .gval{font-family:var(--mono);font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+  th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
+  th:first-child,td:first-child{text-align:left;font-family:var(--sans);font-weight:600}
+  th{font-family:var(--sans);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  tr.best td{background:var(--green-soft);font-weight:700}
+  .tablewrap{overflow-x:auto}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:44px;display:flex;align-items:center}
+  .note{font-size:.86rem;color:var(--muted);margin-top:12px}
+  .error{display:none;background:var(--red-soft);color:var(--red);border:1.5px solid var(--red);padding:10px 12px;font-weight:600;margin-bottom:12px}
+  .error.show{display:block}
+  /* CVS planner */
+  .planner-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .mini-btn{cursor:pointer;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-weight:700;padding:9px 14px;min-height:44px;font-family:var(--sans)}
+  .deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .deal{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);padding:13px 14px;cursor:pointer;min-height:44px}
+  .deal:has(input:checked){border-color:var(--green);background:var(--green-soft)}
+  .deal input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--green)}
+  .deal .dname{font-weight:700;line-height:1.25}
+  .deal .ddetail{color:var(--muted);font-size:.88rem;margin-top:2px}
+  .deal .dprice{margin-left:auto;text-align:right;flex:none}
+  .deal .dprice .p{font-family:var(--mono);font-weight:700}
+  .deal .dprice .eb{font-family:var(--mono);font-size:.78rem;color:var(--green);font-weight:700;white-space:nowrap}
+  /* sequence */
+  .seq{list-style:none;counter-reset:step;margin:0;padding:0}
+  .seq li{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .seq li:last-child{border-bottom:0}
+  .seq .num{counter-increment:step;flex:none;width:38px;height:38px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700}
+  .seq .num::before{content:counter(step)}
+  .seq .sbody{flex:1;min-width:0}
+  .seq .sname{font-weight:700}
+  .seq .smath{font-family:var(--mono);font-size:.84rem;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+  .seq .spay{text-align:right;flex:none}
+  .seq .spay .pay{font-family:var(--mono);font-weight:700;font-size:1.1rem}
+  .seq .spay .pay.free{color:var(--green)}
+  .seq .spay .ebbal{font-family:var(--mono);font-size:.76rem;color:var(--muted);white-space:nowrap}
+  .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+  .empty{border:1.5px dashed var(--line);padding:26px 16px;text-align:center;color:var(--muted);background:var(--surface)}
+  .foot{margin-top:26px;font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Clearance <span>Arbitrage</span> Tool</h1>
+      <p class="sub">Score a clearance buy against seven hard gates, then plan this week&rsquo;s CVS ExtraBucks roll. Both tools run the math in your browser &mdash; enter a deal, get a verdict.</p>
+    </div>
+    <div class="week-badge" id="header-week-badge">CVS WEEK &middot; <b>NOV 22&ndash;28, 2026</b></div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button class="tab" role="tab" id="tab-scorer" aria-selected="true" aria-controls="panel-scorer">1 &middot; Clearance Scorer <small>7 gates &middot; lot sizing</small></button>
+    <button class="tab" role="tab" id="tab-cvs" aria-selected="false" aria-controls="panel-cvs">2 &middot; CVS Deal Planner <small>ExtraBucks roll</small></button>
+  </div>
+
+  <!-- ============ SCORER ============ -->
+  <section class="panel" id="panel-scorer" role="tabpanel" aria-labelledby="tab-scorer">
+    <div class="grid">
+      <div class="card">
+        <h2>Score a clearance item</h2>
+        <p class="hint">Sale price is read from the comp median: eBay sells at the median, local Marketplace at 75% of it. The scorer tests lot sizes 1 / 2 / 3 / 4 / 6 on both channels and keeps the highest EV.</p>
+        <div class="error" id="score-error" role="alert"></div>
+        <form id="score-form" novalidate>
+          <div class="field">
+            <label for="in-price">Clearance price <span class="help">&mdash; per unit, before tax</span></label>
+            <div class="money"><span>$</span><input id="in-price" type="number" inputmode="decimal" min="0" step="0.01" value="3.50"></div>
+          </div>
+          <div class="field">
+            <label for="in-sold">Sold in last 90 days <span class="help">&mdash; eBay sold listings</span></label>
+            <div class="plain"><input id="in-sold" type="number" inputmode="numeric" min="0" step="1" value="60"></div>
+          </div>
+          <div class="field">
+            <label for="in-active">Active listings <span class="help">&mdash; competing listings live now</span></label>
+            <div class="plain"><input id="in-active" type="number" inputmode="numeric" min="0" step="1" value="20"></div>
+          </div>
+          <div class="field">
+            <label for="in-comp">Comp median <span class="help">&mdash; median eBay sale price</span></label>
+            <div class="money"><span>$</span><input id="in-comp" type="number" inputmode="decimal" min="0" step="0.01" value="14.99"></div>
+          </div>
+          <div class="field">
+            <label for="in-ship">Shipping cost <span class="help">&mdash; per eBay order (per lot)</span></label>
+            <div class="money"><span>$</span><input id="in-ship" type="number" inputmode="decimal" min="0" step="0.01" value="5.00"></div>
+          </div>
+          <div class="field">
+            <label for="in-pack">Pack cost <span class="help">&mdash; box / mailer / tape, per unit</span></label>
+            <div class="money"><span>$</span><input id="in-pack" type="number" inputmode="decimal" min="0" step="0.01" value="0.50"></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Run the 7 gates</button>
+          <button class="btn btn-ghost" type="button" id="btn-sample-fail">Load a failing example</button>
+        </form>
+        <div class="formula">
+          C = price &times; 1.06 &nbsp;&middot;&nbsp; p = sold90 / (sold90 + active), clamped .05&ndash;.95<br>
+          N = [S&times;lot&times;(1&minus;F) &minus; f0 &minus; ship &minus; pack&times;lot] / lot<br>
+          R = C &times; 0.15 &nbsp;&middot;&nbsp; EV = p&times;N + (1&minus;p)&times;R &minus; C<br>
+          eBay: F = 13.25%, f0 = $0.30, ship applies &middot; Local: F = 0, f0 = $0, no shipping, S = 75% of comp
+        </div>
+      </div>
+
+      <div class="card" id="score-results" aria-live="polite">
+        <h2>Verdict</h2>
+        <p class="hint" id="verdict-sub">Best channel &times; lot combination, judged against all seven gates.</p>
+        <div class="verdict">
+          <div class="stamp buy" id="stamp">BUY<small id="stamp-sub">all 7 gates pass</small></div>
+          <div class="verdict-meta">
+            <div class="chan" id="best-line">&mdash;</div>
+            <div id="units-line" style="color:var(--muted)">&mdash;</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">EV / unit</div><div class="v" id="st-ev">&mdash;</div><div class="d" id="st-ev-d"></div></div>
+          <div class="stat"><div class="k">Total profit (expected)</div><div class="v" id="st-profit">&mdash;</div><div class="d" id="st-profit-d"></div></div>
+          <div class="stat"><div class="k">Cash in</div><div class="v" id="st-cash">&mdash;</div><div class="d">C &times; units</div></div>
+          <div class="stat"><div class="k">Sell-through p</div><div class="v" id="st-p">&mdash;</div><div class="d" id="st-p-d"></div></div>
+        </div>
+
+        <h2 style="font-size:1.15rem">The seven gates</h2>
+        <ul class="gates" id="gates"></ul>
+
+        <details open>
+          <summary>Channel &amp; lot breakdown</summary>
+          <div class="tablewrap">
+            <table aria-label="EV by channel and lot size">
+              <thead><tr><th>Channel &middot; lot</th><th>Sale S</th><th>Net N</th><th>EV / unit</th></tr></thead>
+              <tbody id="breakdown"></tbody>
+            </table>
+          </div>
+          <p class="note">Recommended units = the most full lots that fit inside the demand cap (25% of sold90), so you never buy more than a quarter of proven 90-day demand. Total profit = EV &times; recommended units.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CVS PLANNER ============ -->
+  <section class="panel" id="panel-cvs" role="tabpanel" aria-labelledby="tab-cvs" hidden>
+    <div class="planner-head">
+      <div>
+        <h2 style="font-family:var(--cond);font-size:1.6rem;margin:0;text-transform:uppercase" id="cvs-week-title">This week at CVS &mdash; Nov 22&ndash;28, 2026</h2>
+        <p style="color:var(--muted);margin:4px 0 0">Check what you want. The planner orders the transactions so each one&rsquo;s ExtraBucks pay down the next &mdash; cheapest cash outlay first, biggest ExtraBucks generators early.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select id="sel-week" aria-label="Select weekly deal basket" style="background:var(--surface);border:1.5px solid var(--line);font-family:var(--sans);font-size:0.95rem;font-weight:700;padding:8px 12px;color:var(--ink);cursor:pointer;border-radius:0">
+          <option value="nov22" selected>Nov 22–28, 2026 (5 deals)</option>
+          <option value="nov29">Nov 29–Dec 5, 2026 (Scenario G, 9 deals)</option>
+        </select>
+        <button class="mini-btn" id="btn-all" type="button">Select all</button>
+        <button class="mini-btn" id="btn-none" type="button">Clear</button>
+        <button class="mini-btn" id="btn-200" type="button">Load the full run</button>
+      </div>
+    </div>
+
+    <div class="deals" id="deals"></div>
+
+    <div class="card" style="margin-top:18px" aria-live="polite">
+      <h2>Your transaction sequence</h2>
+      <p class="hint">Run these as <strong>separate transactions</strong>, in this order. ExtraBucks print at the end of each receipt &mdash; hand them straight into the next transaction.</p>
+      <div id="seq-empty" class="empty">Nothing checked yet. Tick at least one deal above and the roll sequence builds here.</div>
+      <ol class="seq" id="seq"></ol>
+      <div class="totals" id="totals" hidden>
+        <div class="stat"><div class="k">Retail value</div><div class="v" id="t-retail">&mdash;</div><div class="d">Shelf value of everything</div></div>
+        <div class="stat"><div class="k">Out of pocket</div><div class="v" id="t-oop">&mdash;</div><div class="d">Cash across all transactions</div></div>
+        <div class="stat"><div class="k">ExtraBucks left</div><div class="v pos" id="t-ebleft">&mdash;</div><div class="d">Still spendable after the last run</div></div>
+        <div class="stat"><div class="k">Effective cost</div><div class="v" id="t-eff">&mdash;</div><div class="d">Out of pocket minus leftover EB</div></div>
+        <div class="stat"><div class="k">You save</div><div class="v pos" id="t-save">&mdash;</div><div class="d">Retail minus effective cost</div></div>
+        <div class="stat"><div class="k">Planner method</div><div class="v pos" id="t-method" style="font-size:1.15rem">&mdash;</div><div class="d" id="t-method-d">Exact DP subset search</div></div>
+      </div>
+      <p class="note">Planning math, not a register guarantee: Exact DP subset search minimizes cash out-of-pocket (cents precision, Q67 tie-breaking: cheapest first then max EB earned, fallback to greedy if &gt;12 deals). Coupons are the digital coupons named in each deal (clip them in the CVS app first) — no coupon is counted for Tide/Gain, Charmin/Bounty, or Head &amp; Shoulders, so any digital you find for them only lowers your out-of-pocket further. Tide/Gain is bundled as 2 units and Charmin/Bounty as 3 to clear the $25 spend threshold, and each ExtraBucks offer is counted once per deal. ExtraBucks can&rsquo;t pay tax, and a register may consume tendered ExtraBucks in full &mdash; check the balance printed on each receipt as you go.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>How the scorer decides:</strong> BUY requires all seven gates on the single best-EV channel &times; lot combination &mdash; a great EV on a lot you can&rsquo;t sell through still fails. Local Marketplace is priced at 75% of the eBay comp because local buyers pay less than eBay buyers; in exchange there are no fees and no shipping.</p>
+    <p>Prototype with this week&rsquo;s CVS deals (Nov 22&ndash;28, 2026) hardcoded. Verify prices and coupon availability in the CVS app before you go &mdash; deals and limits change weekly.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(n){ var s = (n<0? "-$":"$") + Math.abs(n).toFixed(2); return s; };
+
+  /* ---------- tabs ---------- */
+  var tabs = { scorer: [$("tab-scorer"), $("panel-scorer")], cvs: [$("tab-cvs"), $("panel-cvs")] };
+  function showTab(key){
+    Object.keys(tabs).forEach(function(k){
+      var on = k===key;
+      tabs[k][0].setAttribute("aria-selected", on ? "true":"false");
+      tabs[k][1].hidden = !on;
+    });
+  }
+  tabs.scorer[0].addEventListener("click", function(){ showTab("scorer"); });
+  tabs.cvs[0].addEventListener("click", function(){ showTab("cvs"); });
+
+  /* ---------- scorer ---------- */
+  var LOTS = [1,2,3,4,6];
+  function num(id){ var v = parseFloat($(id).value); return isNaN(v) ? NaN : v; }
+
+  function scoreCombo(channel, lot, inp){
+    var C = inp.price * 1.06;
+    var denom = inp.sold + inp.active;
+    var pRaw = denom > 0 ? inp.sold / denom : 0;
+    var p = Math.min(0.95, Math.max(0.05, pRaw));
+    var S, F, f0, ship;
+    if(channel === "ebay"){ S = inp.comp; F = 0.1325; f0 = 0.30; ship = inp.ship; }
+    else { S = inp.comp * 0.75; F = 0; f0 = 0; ship = 0; }
+    var N = (S * lot * (1 - F) - f0 - ship - inp.pack * lot) / lot;
+    var R = C * 0.15;
+    var EV = p * N + (1 - p) * R - C;
+    return { channel:channel, lot:lot, C:C, p:p, S:S, N:N, R:R, EV:EV };
+  }
+
+  function runScorer(){
+    var inp = { price:num("in-price"), sold:num("in-sold"), active:num("in-active"),
+                comp:num("in-comp"), ship:num("in-ship"), pack:num("in-pack") };
+    var err = $("score-error");
+    var bad = Object.keys(inp).some(function(k){ return isNaN(inp[k]) || inp[k] < 0; });
+    if(bad || inp.price <= 0 || inp.comp <= 0){
+      err.textContent = "Enter numbers in every field — clearance price and comp median must be above $0.";
+      err.className = "error show";
+      return;
+    }
+    err.className = "error";
+
+    var combos = [];
+    ["local","ebay"].forEach(function(ch){ LOTS.forEach(function(lot){ combos.push(scoreCombo(ch, lot, inp)); }); });
+    combos.sort(function(a,b){ return b.EV - a.EV; });
+    var best = combos[0];
+
+    var maxUnits = Math.floor(0.25 * inp.sold);
+    var recUnits = Math.floor(maxUnits / best.lot) * best.lot;
+    var gates = [
+      { name:"Gate 1 — EV clears 60% of cost", rule:"EV ≥ 0.60 × C", val:"EV " + money(best.EV) + " vs " + money(0.60*best.C), pass: best.EV >= 0.60*best.C },
+      { name:"Gate 2 — Net doubles your cost", rule:"N / C ≥ 2.0", val:"N/C = " + (best.C>0 ? (best.N/best.C).toFixed(2) : "—") + "  (N " + money(best.N) + ")", pass: best.C>0 && (best.N/best.C) >= 2.0 },
+      { name:"Gate 3 — One lot clears $8 over cost", rule:"lot net − C×lot ≥ $8", val: money(best.N*best.lot - best.C*best.lot) + " on a lot of " + best.lot, pass: (best.N*best.lot - best.C*best.lot) >= 8 },
+      { name:"Gate 4 — Sell-through at least half", rule:"p ≥ 0.50", val:"p = " + best.p.toFixed(2) + "  (" + inp.sold + " sold / " + (inp.sold+inp.active) + " total)", pass: best.p >= 0.50 },
+      { name:"Gate 5 — Proven demand", rule:"sold90 ≥ 5", val:"sold90 = " + inp.sold, pass: inp.sold >= 5 },
+      { name:"Gate 6 — Bought cheap vs comps", rule:"C ≤ 0.35 × comp median", val:"C " + money(best.C) + " vs cap " + money(0.35*inp.comp), pass: best.C <= 0.35*inp.comp },
+      { name:"Gate 7 — Total units fit the demand cap", rule:"units ≤ 0.25 × sold90", val: recUnits > 0 ? recUnits + " units vs cap " + (0.25*inp.sold).toFixed(1) + " units" : "0 units fit — lot " + best.lot + " exceeds cap " + (0.25*inp.sold).toFixed(1), pass: recUnits > 0 && recUnits <= 0.25*inp.sold }
+    ];
+    var buy = gates.every(function(g){ return g.pass; });
+    var fails = gates.filter(function(g){ return !g.pass; }).length;
+
+    var stamp = $("stamp");
+    stamp.className = "stamp " + (buy ? "buy" : "nobuy");
+    stamp.innerHTML = (buy ? "BUY" : "NO_BUY") + "<small>" + (buy ? "all 7 gates pass" : fails + " of 7 gates fail") + "</small>";
+    $("best-line").innerHTML = (best.channel === "local" ? "Local — Facebook Marketplace" : "eBay") +
+      " <span>· lot of " + best.lot + " · sells at " + money(best.S) + "</span>";
+    $("units-line").textContent = recUnits > 0
+      ? "Buy " + recUnits + " units (" + (recUnits/best.lot) + (recUnits/best.lot === 1 ? " lot" : " lots") + " of " + best.lot + ") — capped at 25% of 90-day demand."
+      : "No full lot fits inside the demand cap at this sold90 — the model buys 0 units.";
+
+    var evEl = $("st-ev"); evEl.textContent = money(best.EV); evEl.className = "v " + (best.EV>=0 ? "pos":"neg");
+    $("st-ev-d").textContent = "per unit, probability-weighted";
+    var profit = best.EV * recUnits;
+    var prEl = $("st-profit"); prEl.textContent = money(profit); prEl.className = "v " + (profit>=0 ? "pos":"neg");
+    $("st-profit-d").textContent = "EV × " + recUnits + " units";
+    $("st-cash").textContent = money(best.C * recUnits);
+    var pEl = $("st-p"); pEl.textContent = best.p.toFixed(2); pEl.className = "v";
+    $("st-p-d").textContent = inp.sold + " sold vs " + inp.active + " active";
+
+    $("gates").innerHTML = gates.map(function(g){
+      return '<li class="gate ' + (g.pass ? "pass":"fail") + '"><span class="mark">' + (g.pass ? "PASS":"FAIL") + '</span>' +
+        '<span><span class="gname">' + g.name + '</span><br><span class="gval">' + g.rule + " — " + g.val + "</span></span></li>";
+    }).join("");
+
+    $("breakdown").innerHTML = combos.map(function(c){
+      var isBest = c === best;
+      return "<tr" + (isBest ? ' class="best"' : "") + "><td>" + (c.channel === "local" ? "Local" : "eBay") + " · lot " + c.lot + (isBest ? " ★ best" : "") + "</td><td>" +
+        money(c.S) + "</td><td>" + money(c.N) + "</td><td>" + money(c.EV) + "</td></tr>";
+    }).join("");
+  }
+
+  $("score-form").addEventListener("submit", function(e){ e.preventDefault(); runScorer(); });
+  ["in-price","in-sold","in-active","in-comp","in-ship","in-pack"].forEach(function(id){
+    $(id).addEventListener("input", runScorer);
+  });
+  $("btn-sample-fail").addEventListener("click", function(){
+    $("in-price").value = "18.00"; $("in-sold").value = "3"; $("in-active").value = "40";
+    $("in-comp").value = "24.99"; $("in-ship").value = "6.50"; $("in-pack").value = "0.75";
+    runScorer();
+  });
+  runScorer();
+
+  /* ---------- CVS planner ---------- */
+  var EXACT_LIMIT = 12;
+
+  function cents(n){ return Math.round(n * 100); }
+
+  function dueOf(d){
+    return Math.max(0, cents(d.promo) - cents(d.coupon));
+  }
+
+  /** Exact minimum additional out-of-pocket from a state, memoized. */
+  function bestAdditionalOop(deals, dues, mask, balC, memo){
+    if(mask === 0) return 0;
+    var key = mask + "|" + balC;
+    var hit = memo.get(key);
+    if(hit !== undefined) return hit;
+    var best = Infinity;
+    for(var i = 0; i < deals.length; i++){
+      if(!(mask & (1 << i))) continue;
+      var used = Math.min(balC, dues[i]);
+      var pay = dues[i] - used;
+      var nextBal = balC - used + cents(deals[i].eb);
+      var total = pay + bestAdditionalOop(deals, dues, mask ^ (1 << i), nextBal, memo);
+      if(total < best) best = total;
+    }
+    memo.set(key, best);
+    return best;
+  }
+
+  function planExact(deals){
+    var dues = deals.map(dueOf);
+    var memo = new Map();
+    var mask = (1 << deals.length) - 1;
+    var balC = 0;
+    var steps = [];
+    var totalRetail = 0;
+    var totalOopC = 0;
+
+    while(mask !== 0){
+      var target = bestAdditionalOop(deals, dues, mask, balC, memo);
+      // Among steps that achieve the optimum, prefer cheapest pay now,
+      // then most ExtraBucks earned (Q67: most certain step first).
+      var chosen = -1;
+      var chosenPay = Infinity;
+      var chosenEb = -1;
+      for(var i = 0; i < deals.length; i++){
+        if(!(mask & (1 << i))) continue;
+        var used = Math.min(balC, dues[i]);
+        var pay = dues[i] - used;
+        var nextBal = balC - used + cents(deals[i].eb);
+        var total = pay + bestAdditionalOop(deals, dues, mask ^ (1 << i), nextBal, memo);
+        if(total === target && (pay < chosenPay || (pay === chosenPay && deals[i].eb > chosenEb))){
+          chosen = i;
+          chosenPay = pay;
+          chosenEb = deals[i].eb;
+        }
+      }
+      var deal = deals[chosen];
+      var due = dues[chosen];
+      var ebUsed = Math.min(balC, due);
+      var pay = due - ebUsed;
+      balC = balC - ebUsed + cents(deal.eb);
+      mask ^= 1 << chosen;
+      totalRetail += deal.retail;
+      totalOopC += pay;
+      steps.push({ deal:deal, due:due / 100, ebUsed:ebUsed / 100, pay:pay / 100, ebAfter:balC / 100 });
+    }
+    return { steps:steps, totalRetail:totalRetail, totalOop:totalOopC / 100, ebLeft:balC / 100 };
+  }
+
+  function planGreedy(deals){
+    var remaining = deals.slice();
+    var ebBal = 0;
+    var totalRetail = 0;
+    var totalOop = 0;
+    var steps = [];
+    while(remaining.length){
+      var bestIdx = 0, bestPay = Infinity, bestEb = -1;
+      remaining.forEach(function(d, i){
+        var due = Math.max(0, d.promo - d.coupon);
+        var pay = Math.max(0, due - ebBal);
+        if(pay < bestPay - 1e-9 || (Math.abs(pay - bestPay) < 1e-9 && d.eb > bestEb)){
+          bestIdx = i;
+          bestPay = pay;
+          bestEb = d.eb;
+        }
+      });
+      var deal = remaining.splice(bestIdx, 1)[0];
+      var due2 = Math.max(0, deal.promo - deal.coupon);
+      var ebUsed = Math.min(ebBal, due2);
+      var pay2 = due2 - ebUsed;
+      ebBal = ebBal - ebUsed + deal.eb;
+      totalRetail += deal.retail;
+      totalOop += pay2;
+      steps.push({ deal:deal, due:due2, ebUsed:ebUsed, pay:pay2, ebAfter:ebBal });
+    }
+    return { steps:steps, totalRetail:totalRetail, totalOop:totalOop, ebLeft:ebBal };
+  }
+
+  function planRoll(deals){
+    var exact = deals.length <= EXACT_LIMIT;
+    var r = exact ? planExact(deals) : planGreedy(deals);
+    var effective = r.totalOop - r.ebLeft;
+    return {
+      method: exact ? "exact" : "greedy",
+      steps: r.steps,
+      totals: {
+        retail: r.totalRetail,
+        oop: r.totalOop,
+        ebLeft: r.ebLeft,
+        effective: effective,
+        saved: r.totalRetail - effective
+      }
+    };
+  }
+
+  var WEEKS = {
+    nov22: {
+      title: "This week at CVS \u2014 Nov 22\u201328, 2026",
+      badge: "CVS WEEK \u00B7 <b>NOV 22\u201328, 2026</b>",
+      deals: [
+        { id:"colgate",  name:"Colgate Optic White / Total",    qty:"2 tubes",   retail:12.00, promo:12.00, coupon:5.00, eb:6,  detail:"2 for $12 \u00B7 $5/2 coupon \u00B7 get $6 ExtraBucks" },
+        { id:"conair",   name:"Conair Hair Dryer",              qty:"1 dryer",   retail:14.99, promo:14.99, coupon:0,    eb:10, detail:"$14.99 \u00B7 get $10 ExtraBucks" },
+        { id:"tidegain", name:"Tide / Gain Liquid",             qty:"2 bottles", retail:25.98, promo:25.98, coupon:0,    eb:8,  detail:"$12.99 ea \u00B7 get $8 ExtraBucks on $25 spend" },
+        { id:"charmin",  name:"Charmin / Bounty",               qty:"3 packs",   retail:29.97, promo:29.97, coupon:0,    eb:8,  detail:"$9.99 ea \u00B7 get $8 ExtraBucks on $25 spend" },
+        { id:"hs",       name:"Head & Shoulders",               qty:"2 bottles", retail:13.98, promo:13.98, coupon:0,    eb:4,  detail:"$6.99 ea \u00B7 get $4 ExtraBucks on 2" }
+      ]
+    },
+    nov29: {
+      title: "This week at CVS \u2014 Nov 29\u2013Dec 5, 2026 (Scenario G)",
+      badge: "CVS WEEK \u00B7 <b>NOV 29\u2013DEC 5, 2026</b>",
+      deals: [
+        { id:"colgate",   name:"Colgate Optic White Stain Fighter", qty:"2 tubes",   retail:8.00,   promo:8.00,   coupon:2.00, eb:5,  detail:"2 for $8 \u00B7 $2 coupon \u00B7 get $5 ExtraBucks" },
+        { id:"softsoap",  name:"Softsoap / Irish Spring",           qty:"2 bottles", retail:10.00,  promo:10.00,  coupon:3.50, eb:3,  detail:"2 for $10 \u00B7 $3.50 coupon \u00B7 get $3 ExtraBucks" },
+        { id:"elvive",    name:"L'Or\u00E9al Elvive",               qty:"2 bottles", retail:10.98,  promo:10.98,  coupon:0,    eb:5,  detail:"2 for $10.98 \u00B7 get $5 ExtraBucks" },
+        { id:"poise",     name:"Poise Liners",                      qty:"2 packs",   retail:10.98,  promo:10.98,  coupon:2.50, eb:7,  detail:"2 for $10.98 \u00B7 $2.50 coupon \u00B7 get $7 ExtraBucks" },
+        { id:"household", name:"P&G Household Basket",              qty:"3 items",   retail:30.97,  promo:30.97,  coupon:9.00, eb:10, detail:"Tide & Gain $30.97 \u00B7 $9 coupon \u00B7 get $10 ExtraBucks" },
+        { id:"gillette",  name:"Gillette / Venus",                  qty:"2 razors",  retail:19.98,  promo:19.98,  coupon:0,    eb:6,  detail:"2 for $19.98 \u00B7 get $6 ExtraBucks" },
+        { id:"axe",       name:"Axe Deodorant / Body Wash",         qty:"2 units",   retail:12.58,  promo:12.58,  coupon:5.00, eb:4,  detail:"2 for $12.58 \u00B7 $5 coupon \u00B7 get $4 ExtraBucks" },
+        { id:"nivea",     name:"Nivea Men Body Wash",               qty:"2 bottles", retail:11.98,  promo:11.98,  coupon:4.00, eb:5,  detail:"2 for $11.98 \u00B7 $4 coupon \u00B7 get $5 ExtraBucks" },
+        { id:"crest",     name:"Crest Toothpaste",                  qty:"3 tubes",   retail:14.97,  promo:14.97,  coupon:5.00, eb:5,  detail:"3 for $14.97 \u00B7 $5 coupon \u00B7 get $5 ExtraBucks" }
+      ]
+    }
+  };
+
+  var currentWeek = "nov22";
+  var DEALS = WEEKS[currentWeek].deals;
+
+  function renderDeals(){
+    var weekData = WEEKS[currentWeek];
+    DEALS = weekData.deals;
+    $("deals").innerHTML = DEALS.map(function(d){
+      return '<label class="deal"><input type="checkbox" data-deal="' + d.id + '" checked>' +
+        '<span><span class="dname">' + d.name + '</span><span class="ddetail" style="display:block">' + d.detail + (d.qty ? " \u00B7 " + d.qty : "") + '</span></span>' +
+        '<span class="dprice"><span class="p">' + money(d.promo) + '</span><br><span class="eb">+' + money(d.eb) + ' EB</span></span></label>';
+    }).join("");
+
+    $("cvs-week-title").textContent = weekData.title;
+    if($("header-week-badge")) $("header-week-badge").innerHTML = weekData.badge;
+
+    document.querySelectorAll('input[data-deal]').forEach(function(box){
+      box.addEventListener("change", plan);
+    });
+    plan();
+  }
+
+  function plan(){
+    var picked = DEALS.filter(function(d){
+      var box = document.querySelector('input[data-deal="' + d.id + '"]');
+      return box && box.checked;
+    });
+    var seqEl = $("seq"), emptyEl = $("seq-empty"), totEl = $("totals");
+    if(picked.length === 0){ seqEl.innerHTML = ""; emptyEl.style.display = "block"; totEl.hidden = true; return; }
+    emptyEl.style.display = "none"; totEl.hidden = false;
+
+    var res = planRoll(picked);
+    var steps = res.steps;
+    var totals = res.totals;
+
+    seqEl.innerHTML = steps.map(function(s){
+      var parts = [];
+      parts.push("Shelf " + money(s.deal.promo));
+      if(s.deal.retail !== s.deal.promo) parts.push("retail " + money(s.deal.retail));
+      if(s.deal.coupon > 0) parts.push("coupon \u2212" + money(s.deal.coupon));
+      if(s.ebUsed > 0) parts.push("ExtraBucks \u2212" + money(s.ebUsed));
+      parts.push("earns +" + money(s.deal.eb) + " EB");
+      return "<li><span class=\"num\" aria-hidden=\"true\"></span><span class=\"sbody\"><span class=\"sname\">" +
+        s.deal.name + (s.deal.qty ? " \u2014 " + s.deal.qty : "") + "</span><span class=\"smath\" style=\"display:block\">" + parts.join(" \u00B7 ") + "</span></span>" +
+        "<span class=\"spay\"><span class=\"pay" + (s.pay === 0 ? " free" : "") + "\">" + (s.pay === 0 ? "$0.00" : money(s.pay)) + "</span>" +
+        "<span class=\"ebbal\" style=\"display:block\">EB balance: " + money(s.ebAfter) + "</span></span></li>";
+    }).join("");
+
+    $("t-retail").textContent = money(totals.retail);
+    $("t-oop").textContent = money(totals.oop);
+    $("t-ebleft").textContent = money(totals.ebLeft);
+    $("t-eff").textContent = money(totals.effective);
+    $("t-save").textContent = money(totals.saved);
+    if($("t-method")){
+      $("t-method").textContent = res.method === "exact" ? "Exact DP" : "Greedy";
+      $("t-method").className = "v " + (res.method === "exact" ? "pos" : "");
+      $("t-method-d").textContent = res.method === "exact" ? "DP subset search (Q67 optimal)" : "Fallback (>12 deals)";
+    }
+  }
+
+  if($("sel-week")){
+    $("sel-week").addEventListener("change", function(){
+      currentWeek = this.value;
+      renderDeals();
+    });
+  }
+  $("btn-all").addEventListener("click", function(){
+    document.querySelectorAll('input[data-deal]').forEach(function(b){ b.checked = true; }); plan();
+  });
+  $("btn-none").addEventListener("click", function(){
+    document.querySelectorAll('input[data-deal]').forEach(function(b){ b.checked = false; }); plan();
+  });
+  $("btn-200").addEventListener("click", function(){
+    document.querySelectorAll('input[data-deal]').forEach(function(b){ b.checked = true; }); plan();
+    showTab("cvs");
+    document.querySelector("#panel-cvs .card").scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+
+  if (typeof window !== "undefined") {
+    window.planRoll = planRoll;
+    window.WEEKS = WEEKS;
+  }
+
+  renderDeals();
+})();
+</script>
+</body>
+</html>

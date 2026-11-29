@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Department Store Discounts — The week's CVS plan, already done for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800;900&family=Heebo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f7f8f5; --surface:#ffffff; --ink:#16211a; --ink2:#46544b; --line:#d8ded2;
+  --red:#c8102e; --green:#0c6b34; --green-bright:#12934a; --yellow:#ffc91f;
+  --paper:#fffdf6; --radius:14px;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Libre Franklin","Heebo",system-ui,sans-serif;
+  font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+[dir="rtl"] body{font-family:"Heebo","Libre Franklin",system-ui,sans-serif}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 72px}
+
+/* ---------- top strip ---------- */
+.topstrip{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.topstrip-in{max-width:680px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stores{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.store-logo{display:block;width:auto}
+.logo-cvs{height:30px}
+.logo-wal{height:36px}
+.logo-dg{height:30px}
+@media(max-width:520px){.stores{gap:14px}.logo-cvs{height:22px}.logo-wal{height:30px}.logo-dg{height:22px}}
+.pkg-logo{display:flex;justify-content:center;margin-bottom:12px}
+.pkg-logo img{height:26px;width:auto;display:block}
+.pkg-logo img.logo-wal{height:32px}
+.pkg-logos{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.pkg-logos img{width:auto;display:block;height:24px}
+.pkg-logos img.logo-wal{height:30px}
+.tile-logo{display:flex;justify-content:center;margin-bottom:10px}
+.tile-logo img{height:24px;width:auto;display:block}
+.opt-logo{height:18px;width:auto;flex:none}
+.opt-logo-wal{height:26px}
+.sheet-logo{height:22px;width:auto;display:block;margin:0 auto 8px}
+.langs{display:flex;gap:4px}
+.langs button{font-family:inherit;font-size:15px;font-weight:700;padding:8px 12px;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:9px;cursor:pointer}
+.langs button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink);background:var(--surface)}
+
+/* ---------- banner ---------- */
+.banner{padding:44px 0 8px;text-align:center}
+.anchor{font-size:21px;line-height:1.5;margin:0 auto 26px;max-width:560px}
+.anchor strong{font-weight:800}
+h1{font-size:clamp(34px,7.2vw,52px);line-height:1.12;font-weight:900;margin:0 0 18px;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 62%, var(--yellow) 62%);padding:0 2px}
+.banner-sub{color:var(--ink2);font-size:19px;margin:0 auto 8px;max-width:560px}
+.banner-foot{font-size:15px;color:var(--ink2);margin:14px 0 0;letter-spacing:.02em}
+
+/* ---------- opt-in ---------- */
+.optin{margin:30px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.optin h2{font-size:20px;margin:0 0 6px;font-weight:800}
+.optin p{color:var(--ink2);margin:0 0 14px;font-size:17px}
+.optin form{display:flex;gap:8px;flex-wrap:wrap}
+.pinned-free{margin:28px 0 4px}
+.pinned-free-h{font-size:22px;font-weight:800;margin:0 0 8px}
+.pinned-free .small{font-size:15px;color:var(--ink2)}
+.contact-line{margin:12px 0 0;color:var(--ink2)}
+.guarantee p.contact-line{margin-top:12px}
+.contact-line a{color:var(--ink);font-weight:700}
+p[data-i18n="foot_contact"],p[data-i18n="guar_contact"]{overflow-wrap:anywhere}
+.optin input[type="email"]{flex:1 1 220px;font-family:inherit;font-size:17px;padding:12px 14px;min-height:50px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-family:inherit;
+  font-weight:700;font-size:17px;padding:12px 20px;min-height:50px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn-block{width:100%}
+.shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 34px}
+.shortcuts .btn{flex:1 1 200px}
+
+/* ---------- chapters ---------- */
+.chapter{border-top:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:1px solid var(--line)}
+.ch-head{width:100%;background:none;border:0;font-family:inherit;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:start;
+  padding:20px 2px;min-height:64px}
+.ch-head .t{font-size:22px;font-weight:800;line-height:1.25}
+.ch-head .chev{flex:none;font-size:20px;color:var(--ink2);transition:transform .28s ease}
+.chapter.open .ch-head .chev{transform:rotate(180deg)}
+.ch-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.chapter.open .ch-body{grid-template-rows:1fr}
+.ch-inner{overflow:hidden;min-height:0}
+.ch-pad{padding:2px 2px 30px}
+.ch-pad p{margin:0 0 14px}
+.ch-pad .small{font-size:15px;color:var(--ink2)}
+.lede{font-size:20px}
+.source{font-weight:600;color:var(--ink2)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--green)}
+
+/* ---------- the sheet ---------- */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px 24px;
+  box-shadow:0 1px 3px rgba(22,33,26,.08);margin:6px 0 16px;color:#16211a}
+.sheet-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;border-bottom:2px solid #16211a;padding-bottom:12px;margin-bottom:16px}
+.sheet-top .st{font-weight:900;font-size:21px;line-height:1.25}
+.sheet-top .sd{font-size:15px;color:#46544b}
+.stamp{border:2px solid var(--red);color:var(--red);border-radius:6px;padding:6px 10px;font-weight:800;font-size:15px;line-height:1.35;text-align:center}
+.sheet .source-line{font-size:17px;color:var(--ink2);margin:0 0 16px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.step:last-of-type{border-bottom:0}
+.penbox{flex:none;width:24px;height:24px;border:2px solid #16211a;border-radius:4px;margin-top:3px}
+.step p{margin:0;font-size:19px}
+.totals{margin-top:18px;border-top:2px solid #16211a;padding-top:14px}
+.totals .row{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:19px}
+.totals .row.big{font-size:24px;font-weight:900}
+.totals .row .v{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.totals .row .v.source{white-space:normal;text-align:end;font-weight:600;font-size:16px;line-height:1.4}
+.kitchen{margin-top:18px;font-size:18px;border-top:1px dashed var(--line);padding-top:14px}
+.sheet-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+
+/* ---------- blocks ---------- */
+.week2{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:20px;margin-top:8px}
+.week2 .wk{font-size:15px;font-weight:700;color:var(--ink2);margin:0 0 8px}
+.bignums{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.3}
+.bignums .arr{color:var(--ink2);font-weight:600}
+.tiles{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:18px}
+.tile h3{margin:0 0 6px;font-size:19px;font-weight:800}
+.tile p{margin:0;color:var(--ink2);font-size:17px}
+.layer{border-top:1px solid var(--line);padding:18px 0 4px}
+.layer:first-of-type{border-top:0;padding-top:2px}
+.layer .tag{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+.layer h3{margin:0 0 8px;font-size:21px;font-weight:800}
+table.score{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0 6px}
+table.score th,table.score td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top;background:var(--surface)}
+table.score th{font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+@media(max-width:560px){
+  table.score,table.score tbody,table.score tr,table.score td,table.score th{display:block;width:100%}
+  table.score thead{display:none}
+  table.score td{border-top:0}
+  table.score td:first-child{border-top:1px solid var(--line);font-weight:700}
+}
+.statement{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;margin-top:20px}
+.statement p.big{font-size:22px;font-weight:800;line-height:1.45;margin:0 0 12px}
+.statement p{margin:0 0 10px}
+.statement p:last-child{margin-bottom:0}
+
+/* ---------- scorer ---------- */
+.sc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.sc-grid{grid-template-columns:1fr 1fr}}
+.field label{display:block;font-size:15px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.field input{width:100%;font-family:inherit;font-size:19px;padding:11px 13px;min-height:50px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.sc-out{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.sc-out .row{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:19px}
+.sc-out .row .v{font-variant-numeric:tabular-nums;font-weight:800}
+.sc-out .row.main{font-size:23px;font-weight:900}
+#s-verdict{margin-top:10px;color:var(--ink2)}
+
+/* ---------- packages + quiz ---------- */
+.pkg{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:20px;margin-bottom:12px}
+.pkg.start{border-color:var(--ink)}
+.pkg h3{margin:0 0 2px;font-size:20px;font-weight:800}
+.pkg .bill{color:var(--ink2);font-size:15px;margin:0 0 8px}
+.pkg p.desc{color:var(--ink2);margin:0 0 14px;font-size:17px}
+.pill{display:inline-block;background:var(--yellow);color:#16211a;font-weight:800;font-size:13px;letter-spacing:.06em;padding:5px 11px;border-radius:999px;margin-bottom:10px}
+.pill.plain{background:var(--bg);border:1px solid var(--line);color:var(--ink2)}
+.price-note{font-weight:700;margin:0 0 12px}
+.guarantee{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;margin:22px 0}
+.guarantee h3{margin:0 0 8px;font-size:21px;font-weight:800}
+.guarantee p{margin:0;color:var(--ink2)}
+.quiz{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.quiz h3{font-size:21px;margin:0 0 4px;font-weight:800}
+.quiz-progress{height:8px;background:#e8ece4;border-radius:999px;overflow:hidden;margin:16px 0}
+.quiz-progress i{display:block;height:100%;background:var(--red);width:0;transition:width .28s ease}
+.quiz-step{display:none}
+.quiz-step.on{display:block}
+.quiz-count{font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--ink2);margin-bottom:8px}
+.quiz-q{font-size:20px;font-weight:800;margin:0 0 4px;line-height:1.3}
+.quiz-hint{color:var(--ink2);margin:0 0 14px;font-size:16px}
+.opts{display:grid;grid-template-columns:1fr;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;text-align:start;width:100%;background:var(--surface);
+  border:2px solid var(--line);border-radius:12px;padding:13px;cursor:pointer;font-family:inherit;font-size:17px;color:var(--ink);min-height:56px}
+.opt.sel{border-color:var(--green)}
+.opt .box{flex:none;width:21px;height:21px;border:2px solid var(--ink2);border-radius:6px;margin-top:2px;position:relative}
+.opt.radio .box{border-radius:50%}
+.opt.sel .box{border-color:var(--green);background:var(--green)}
+.opt.sel .box::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.opt b{display:block}
+.opt small{display:block;color:var(--ink2);font-size:15px;margin-top:1px;line-height:1.4}
+.quiz-nav{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.result-name{font-size:24px;font-weight:900;margin:0 0 4px;line-height:1.2}
+.result-term{font-weight:700;color:var(--green);margin:0 0 14px}
+.quiz ul{margin:0 0 16px;padding-inline-start:22px}
+.quiz li{margin-bottom:7px}
+.quiz h4{margin:16px 0 8px;font-size:17px}
+
+/* ---------- plain text chapter ---------- */
+.plain p{font-size:18px;line-height:1.65;margin:0 0 16px}
+.plain h3{font-size:19px;margin:24px 0 8px}
+.plain h3:first-child{margin-top:0}
+
+/* ---------- faq ---------- */
+.acc{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);margin-bottom:18px}
+.acc-item + .acc-item{border-top:1px solid var(--line)}
+.acc-q{width:100%;background:none;border:0;font-family:inherit;font-size:18px;font-weight:700;color:var(--ink);
+  text-align:start;padding:16px 18px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:56px}
+.acc-q .pm{flex:none;font-size:22px;font-weight:800;color:var(--red)}
+.acc-a{display:none;padding:0 18px 18px;color:var(--ink2);font-size:17px}
+.acc-item.open .acc-a{display:block}
+details.v1faq{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:10px}
+details.v1faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:15px 18px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:56px}
+details.v1faq summary::-webkit-details-marker{display:none}
+details.v1faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--red);flex:none}
+details.v1faq[open] summary::after{content:"–"}
+details.v1faq .a{padding:0 18px 17px;color:var(--ink2);font-size:17px}
+.faq-h{font-size:20px;font-weight:800;margin:22px 0 12px}
+
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:20px;color:var(--ink2);font-size:15px}
+footer p{margin:0 0 10px}
+
+@media print{
+  body{background:#fff;font-size:14pt}
+  .topstrip,.banner,.optin,.pinned-free,.shortcuts,.chapter,.sheet-actions,footer,.no-print{display:none}
+  .wrap{max-width:none;padding:0}
+  #print-area{display:block}
+  .sheet{box-shadow:none;border:1px solid #999}
+}
+#print-area{display:none}
+@media print{ #print-area{display:block} }
+
+/* ---------- centered layout ---------- */
+.wrap{text-align:center}
+.topstrip-in{justify-content:center}
+.stores{justify-content:center}
+.langs{justify-content:center}
+.optin form{justify-content:center}
+.shortcuts{justify-content:center}
+.ch-head{justify-content:center;text-align:center}
+.sheet-top{justify-content:center;text-align:center}
+.step{justify-content:center}
+.totals .row{justify-content:center;gap:18px;flex-wrap:wrap}
+.totals .row .v.source{text-align:center}
+.sheet-actions{justify-content:center}
+table.score th,table.score td{text-align:center}
+.field input{text-align:center}
+.sc-out .row{justify-content:center;gap:18px;flex-wrap:wrap}
+.opt{justify-content:center;text-align:center}
+.quiz-nav{justify-content:center}
+.quiz ul{padding-inline-start:0;list-style-position:inside}
+.acc-q{justify-content:center;text-align:center}
+.acc-a{text-align:center}
+details.v1faq summary{justify-content:center;text-align:center}
+details.v1faq .a{text-align:center}
+footer{text-align:center}
+</style>
+</head>
+<body>
+
+<div class="topstrip">
+  <div class="topstrip-in">
+    <div class="stores" aria-label="Stores">
+      <img class="store-logo logo-cvs" src="assets/cvs-logo.png" alt="CVS Pharmacy" />
+      <img class="store-logo logo-wal" src="assets/walgreens-logo.png" alt="Walgreens" />
+      <img class="store-logo logo-dg" src="assets/dollar-general-logo.png" alt="Dollar General" />
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang-btn="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang-btn="he" aria-pressed="false">עברית</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="banner">
+    <p class="anchor" data-i18n="anchor">You already provide. <strong>We just make sure the store stops taxing you for it.</strong></p>
+    <h1><span data-i18n="h1a">The week's CVS plan,</span><br /><span class="hl" data-i18n="h1b">already done for you.</span></h1>
+    <p class="banner-sub" data-i18n="banner_sub">What to buy, which coupons to clip, what you will pay — figured out before you leave the house. No math in the aisle. No AI credits. No running out of money mid-haul on a deal that was never live at your store.</p>
+    <p class="banner-foot" data-i18n="banner_foot">Department Store Discounts · CVS first · Dollar General and Walgreens next</p>
+  </header>
+
+  <section class="pinned-free" aria-label="The free deal">
+    <h2 class="pinned-free-h" data-i18n="ch2_t">The free deal</h2>
+    <p class="lede" data-i18n="free_lede">One complete deal, given whole, every week. This one is free whether or not you ever buy anything here.</p>
+    <div class="sheet">
+      <div class="sheet-top">
+        <div>
+          <img class="sheet-logo" src="assets/cvs-logo.png" alt="CVS Pharmacy" />
+          <div class="st" data-i18n="free_title">Colgate Optic White Stain Fighter</div>
+          <div class="sd">CVS · <span data-i18n="free_week">Free deal of the week</span></div>
+        </div>
+        <div class="stamp"><span data-i18n="stamp_checked2">Checked</span>, A.</div>
+      </div>
+      <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="free_s1">Buy 2 at $4.00 each. Shelf total $8.00.</p></div>
+      <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="free_s2">Get $5 ExtraBucks back when you buy 2.</p></div>
+      <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="free_s3">Check the CVS app for a Colgate digital on your own account before you shop. Digitals vary by account, and any digital you have lowers what you pay.</p></div>
+      <div class="totals">
+        <div class="row"><span data-i18n="free_net">Net cost after ExtraBucks</span><span class="v">$3.00</span></div>
+        <div class="row"><span data-i18n="source_label2">Source</span><span class="v source" data-i18n="source_free">From the official CVS ad and coupon terms for this week.</span></div>
+      </div>
+    </div>
+    <p class="small" data-i18n="free_note">From the official CVS ad and coupon terms for this week. Checked line by line before posting.</p>
+    <p class="small"><a data-i18n="free_link" href="https://whop.com/department-store-discounts/free-deal-of-the-week-cvs">This deal is free in Department Store Discounts.</a></p>
+  </section>
+
+  <section class="optin" aria-label="Sunday Drop">
+    <h2 data-i18n="optin_h">The free Sunday Drop</h2>
+    <p data-i18n="optin_p">One email each Sunday. The week's free deal and the week's numbers, first in the group and in your inbox. No card required.</p>
+    <form id="optin-form">
+      <input type="email" id="optin-email" required data-i18n-ph="optin_ph" placeholder="Your email address" aria-label="Email" />
+      <button type="submit" class="btn btn-red" data-i18n="optin_btn">Send me the free deal</button>
+    </form>
+    <p class="small" style="margin:12px 0 0;color:var(--ink2);font-size:15px" data-i18n="optin_note">The button opens your email app with the request ready to send. Nothing is stored on this page.</p>
+  </section>
+
+  <div class="shortcuts">
+    <button type="button" class="btn" data-goto="ch-week" data-i18n="sc_plan">See this week's plan</button>
+    <button type="button" class="btn" data-goto="ch-score" data-i18n="sc_score">Score a deal</button>
+  </div>
+
+  <!-- ============ CHAPTER 1 · THIS WEEK ============ -->
+  <section class="chapter open" id="ch-week" data-chapter>
+    <button type="button" class="ch-head" aria-expanded="true"><span class="t" data-i18n="ch1_t">This week</span><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="ch-body"><div class="ch-inner"><div class="ch-pad">
+      <p class="lede" data-i18n="week_lede">The plan is a sheet of paper. Print it, check the boxes off with a pen, and take it to the store.</p>
+
+      <div class="sheet" id="the-sheet">
+        <div class="sheet-top">
+          <div>
+            <img class="sheet-logo" src="assets/cvs-logo.png" alt="CVS Pharmacy" />
+            <div class="st" data-i18n="sheet_title">CVS plan — week of Nov 15–21</div>
+            <div class="sd" data-i18n="sheet_sub">Department Store Discounts · Worked example from the planner</div>
+          </div>
+          <div class="stamp"><span data-i18n="stamp_checked">Checked</span>, A.<br /><span data-i18n="stamp_date">Nov 15–21</span></div>
+        </div>
+        <p class="source-line" data-i18n="sheet_source">Prices and ExtraBucks from the official CVS ad.</p>
+        <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="step1">Clip the week's digital coupons in the CVS app before you leave the house.</p></div>
+        <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="step2">Take the first transaction first. The plan is ordered so the item most certain to match at the register goes first.</p></div>
+        <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="step3">Run each transaction in the order shown. ExtraBucks earned in one transaction pay down the next.</p></div>
+        <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="step4">Pay the total below. If the register says something different, keep the receipt. That receipt is how the plan gets corrected.</p></div>
+        <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="step5">Keep the ExtraBucks left over. They roll into next week's plan.</p></div>
+        <div class="totals">
+          <div class="row"><span data-i18n="t_shelf">Shelf total</span><span class="v">$151.34</span></div>
+          <div class="row"><span data-i18n="t_coupons">Coupons and ExtraBucks, applied in plan order</span><span class="v">−$107.88</span></div>
+          <div class="row big"><span data-i18n="t_pay">You pay</span><span class="v">$43.46</span></div>
+          <div class="row"><span data-i18n="source_label">Source</span><span class="v source" data-i18n="source_sheet">From the official CVS ad and coupon terms for Nov 15–21.</span></div>
+          <div class="row"><span data-i18n="t_eb">ExtraBucks left over</span><span class="v">$8.00</span></div>
+        </div>
+        <p class="kitchen" data-i18n="kitchen">Show this to whoever keeps the money with you. The numbers are the argument.</p>
+      </div>
+
+      <p class="small" data-i18n="vary_note">Your store's stock and prices can differ. If your register total differs from the plan, send the receipt. The scoreboard prints both totals, and a week that misses is free.</p>
+
+      <div class="week2">
+        <p class="wk" data-i18n="week2_k">This week — Nov 22–28 · full plan</p>
+        <p class="bignums">$96.92 <span class="arr">→</span> <span class="num">$63.92</span></p>
+        <p style="margin:2px 0 6px"><span class="source" data-i18n="source_week2">From the official CVS ad and coupon terms for Nov 22–28.</span></p>
+        <p style="margin:6px 0 4px"><span data-i18n="week2_eb">$8 ExtraBucks left over</span></p>
+        <p class="small" data-i18n="week2_cap">Shelf total to out-of-pocket for the full plan, checked by the 7-point screen before it published.</p>
+      </div>
+    </div></div></div>
+  </section>
+
+  <!-- ============ CHAPTER 2 · THE FREE DEAL ============ -->
+  <section class="chapter" id="ch-free" data-chapter>
+    <button type="button" class="ch-head" aria-expanded="false"><span class="t" data-i18n="ch2_t">The free deal</span><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="ch-body"><div class="ch-inner"><div class="ch-pad">
+      <p class="lede" data-i18n="free_lede">One complete deal, given whole, every week. This one is free whether or not you ever buy anything here.</p>
+      <div class="sheet">
+        <div class="sheet-top">
+          <div>
+            <img class="sheet-logo" src="assets/cvs-logo.png" alt="CVS Pharmacy" />
+            <div class="st" data-i18n="free_title">Colgate Optic White Stain Fighter</div>
+            <div class="sd">CVS · <span data-i18n="free_week">Free deal of the week</span></div>
+          </div>
+          <div class="stamp"><span data-i18n="stamp_checked2">Checked</span>, A.</div>
+        </div>
+        <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="free_s1">Buy 2 at $4.00 each. Shelf total $8.00.</p></div>
+        <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="free_s2">Get $5 ExtraBucks back when you buy 2.</p></div>
+        <div class="step"><span class="penbox" aria-hidden="true"></span><p data-i18n="free_s3">Check the CVS app for a Colgate digital on your own account before you shop. Digitals vary by account, and any digital you have lowers what you pay.</p></div>
+        <div class="totals">
+          <div class="row"><span data-i18n="free_net">Net cost after ExtraBucks</span><span class="v">$3.00</span></div>
+          <div class="row"><span data-i18n="source_label2">Source</span><span class="v source" data-i18n="source_free">From the official CVS ad and coupon terms for this week.</span></div>
+        </div>
+      </div>
+      <p class="small" data-i18n="free_note">From the official CVS ad and coupon terms for this week. Checked line by line before posting.</p>
+    <p class="small"><a data-i18n="free_link" href="https://whop.com/department-store-discounts/free-deal-of-the-week-cvs">This deal is free in Department Store Discounts.</a></p>
+    </div></div></div>
+  </section>
+
+  <!-- ============ CHAPTER 3 · WHAT'S INSIDE ============ -->
+  <section class="chapter" id="ch-inside" data-chapter>
+    <button type="button" class="ch-head" aria-expanded="false"><span class="t" data-i18n="ch3_t">What's inside</span><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="ch-body"><div class="ch-inner"><div class="ch-pad">
+      <p class="lede" data-i18n="inside_lede">Six pieces. One job: you walk in, run the plan, pay less.</p>
+      <div class="tiles">
+        <div class="tile"><div class="tile-logo"><img src="assets/cvs-logo.png" alt="CVS Pharmacy" /></div><h3 data-i18n="t1n">Weekly CVS Plan</h3><p data-i18n="t1d">The whole week's deals stacked into one trip, in order.</p></div>
+        <div class="tile"><h3 data-i18n="t2n">Receipt Check</h3><p data-i18n="t2d">Send any deal. Get the real out-of-pocket, free.</p></div>
+        <div class="tile"><h3 data-i18n="t3n">7-Point Check</h3><p data-i18n="t3d">Every deal passes seven math gates before it makes the plan.</p></div>
+        <div class="tile"><h3 data-i18n="t4n">Free Deal of the Week</h3><p data-i18n="t4d">One full deal given away every week, no signup.</p></div>
+        <div class="tile"><h3 data-i18n="t5n">The Skip List</h3><p data-i18n="t5d">The deals everyone posted that you should not buy, and why.</p></div>
+        <div class="tile"><h3 data-i18n="t6n">The Scoreboard</h3><p data-i18n="t6d">The plan against actual register totals, posted weekly. Misses included.</p></div>
+      </div>
+    </div></div></div>
+  </section>
+
+  <!-- ============ CHAPTER 4 · THE PROOF ============ -->
+  <section class="chapter" id="ch-proof" data-chapter>
+    <button type="button" class="ch-head" aria-expanded="false"><span class="t" data-i18n="ch4_t">The proof</span><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="ch-body"><div class="ch-inner"><div class="ch-pad">
+
+      <div class="layer">
+        <p class="tag" data-i18n="l1_tag">Layer one · Proof of concept</p>
+        <h3 data-i18n="l1_h">The data</h3>
+        <p data-i18n="l1_p">The worked example above was calculated by the CVS planner from the official CVS ad for Nov 15–21: $151.34 of product at $43.46 out of pocket, with $8.00 in ExtraBucks left over. From the official CVS ad and coupon terms for Nov 15–21.</p>
+      </div>
+
+      <div class="layer">
+        <p class="tag" data-i18n="l2_tag">Layer two · The strategy in the wild</p>
+        <h3 data-i18n="l2_h">Creators are running this, credited</h3>
+        <p data-i18n="l2_p">This strategy is public. Creators all over social media run it, and their runs are published here with credit and with our math check on top. A creator shown here is not a member of this community. People are using the strategy — that is all their receipts prove, and it is enough.</p>
+        <p data-i18n="l2_ex">One checked example: a Walgreens haul posted online claimed about $11 net on about $60 of product. Checked line by line, the register math puts it closer to $27 out of pocket. The error was Register Rewards counted when earned and again when spent.</p>
+      </div>
+
+      <div class="layer">
+        <p class="tag" data-i18n="l3_tag">Layer three · Proof of community</p>
+        <h3 data-i18n="l3_h">Founding Providers</h3>
+        <p data-i18n="l3_p">The first Providers get their first plan free. In exchange, each sends one photo: their register receipt next to the plan. Those receipts are posted here, starting with the first run, and they are how any difference between the plan and a register total is shown and answered for.</p>
+      </div>
+
+      <h3 style="font-size:21px;margin:26px 0 4px" data-i18n="sb_h">The scoreboard</h3>
+      <p class="small" data-i18n="sb_sub">The plan, the register total, and what we changed. Posted every week, misses included.</p>
+      <table class="score">
+        <thead><tr>
+          <th data-i18n="sb_c1">The plan — from the official CVS ad</th>
+          <th data-i18n="sb_c2">Register total</th>
+          <th data-i18n="sb_c3">What we changed</th>
+        </tr></thead>
+        <tbody><tr>
+          <td><span data-i18n="sb_r1a">Week of Nov 15–21: $43.46 out of pocket on $151.34 of product, $8.00 ExtraBucks left. From the official CVS ad and coupon terms for Nov 15–21.</span></td>
+          <td data-i18n="sb_r1b">No register total yet. This column fills when the first Provider runs a plan and sends the receipt.</td>
+          <td data-i18n="sb_r1c">Nothing yet. When a number misses, the correction is written here in the week it happens, and that week's plan is free to everyone who bought it.</td>
+        </tr></tbody>
+      </table>
+
+      <div class="statement">
+        <p class="big" data-i18n="founder_line">I built the map. You walk the road. I publish every miss.</p>
+        <p data-i18n="founder_p1">This was built at a desk, by a person who could not afford to run the deals himself. There are no receipts of his own on this page, and there will not be. The proof here is the data, the creators running the strategy in the open, and the Providers whose receipts will fill the scoreboard.</p>
+        <p data-i18n="founder_p2">We do not own this strategy and we will not pretend to. Plenty of creators run it free, and we will point you to them. What is sold here is the plan: organized, checked, and done for you.</p>
+        <p style="color:var(--ink2)"><span data-i18n="stamp_label">Every plan is dated and signed:</span> <strong>Checked, A.</strong></p>
+      </div>
+    </div></div></div>
+  </section>
+
+  <!-- ============ CHAPTER 5 · SCORE A DEAL ============ -->
+  <section class="chapter" id="ch-score" data-chapter>
+    <button type="button" class="ch-head" aria-expanded="false"><span class="t" data-i18n="ch5_t">Score a deal</span><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="ch-body"><div class="ch-inner"><div class="ch-pad">
+      <p class="lede" data-i18n="scorer_lede">Score a deal before you buy it.</p>
+      <p data-i18n="scorer_sub">A taste of the 7-point check every plan deal passes. Type in any deal — the math runs on your numbers, right here.</p>
+      <div class="sc-grid">
+        <div class="field"><label for="s-shelf" data-i18n="sc_shelf">Shelf price</label><input id="s-shelf" type="number" inputmode="decimal" min="0" step="0.01" value="12.00" /></div>
+        <div class="field"><label for="s-coupon" data-i18n="sc_coupon">Coupon savings</label><input id="s-coupon" type="number" inputmode="decimal" min="0" step="0.01" value="5.00" /></div>
+        <div class="field"><label for="s-pay" data-i18n="sc_pay">What you would pay at the register</label><input id="s-pay" type="number" inputmode="decimal" min="0" step="0.01" value="7.00" /></div>
+        <div class="field"><label for="s-eb" data-i18n="sc_eb">ExtraBucks earned back</label><input id="s-eb" type="number" inputmode="decimal" min="0" step="0.01" value="6.00" /></div>
+      </div>
+      <div class="sc-out">
+        <div class="row main"><span data-i18n="sc_oop">Net out-of-pocket</span><span class="v" id="s-oop">$1.00</span></div>
+        <div class="row"><span data-i18n="sc_pct">Of shelf price</span><span class="v" id="s-pct">8%</span></div>
+        <div class="row"><span data-i18n="sc_save">You keep</span><span class="v" id="s-save">$11.00</span></div>
+        <p id="s-verdict" data-i18n="sc_verdict_under">Under half of shelf — that is the bar a deal has to clear to make the weekly plan.</p>
+      </div>
+    </div></div></div>
+  </section>
+
+  <!-- ============ CHAPTER 6 · DO IT YOURSELF ============ -->
+  <section class="chapter" id="ch-diy" data-chapter>
+    <button type="button" class="ch-head" aria-expanded="false"><span class="t" data-i18n="ch6_t">Do it yourself</span><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="ch-body"><div class="ch-inner"><div class="ch-pad">
+      <p class="lede" data-i18n="diy_lede">You can do all of this yourself. People do. Here is what it costs.</p>
+      <p data-i18n="diy_1">Hours every week. The ad, the coupon databases, the matchup posts, the regional variations — read, compared, and sequenced by hand, every Sunday, before the good deals run out of stock.</p>
+      <p data-i18n="diy_2">Your own tools. Ask an AI to do the math and you spend your own credits on it, and the answer is only as good as what it was fed. Influencer numbers are often right for their region and wrong for yours.</p>
+      <p data-i18n="diy_3">The register is where errors collect. A plan that is wrong by a few dollars is a plan that runs out of money mid-haul, with a full cart and a line behind you.</p>
+      <p data-i18n="diy_4">There is another way people pay for this. A competing service charges $75 a month and gives you leads to chase — the hunting is still yours. Here, the plan arrives finished. You walk in and follow it.</p>
+    </div></div></div>
+  </section>
+
+  <!-- ============ CHAPTER 7 · PACKAGES ============ -->
+  <section class="chapter" id="ch-packages" data-chapter>
+    <button type="button" class="ch-head" aria-expanded="false"><span class="t" data-i18n="ch7_t">Packages</span><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="ch-body"><div class="ch-inner"><div class="ch-pad">
+      <p class="lede" data-i18n="pkg_lede">One store system per product. CVS is live first. Walgreens and Dollar General join through the Bundle as they launch.</p>
+
+      <div class="pkg start">
+        <div class="pkg-logo"><img src="assets/cvs-logo.png" alt="CVS Pharmacy" /></div>
+        <span class="pill" data-i18n="start_here">START HERE</span>
+        <h3 data-i18n="p1n">CVS One-Time Week Pass</h3>
+        <p class="bill" data-i18n="p1b">one week</p>
+        <p class="desc" data-i18n="p1d">Run this week's plan first. A single store's playbook for one full week. Try the system end-to-end with one real run.</p>
+        <p class="price-note" data-i18n="price_note">$15, one time</p>
+        <a class="btn btn-red btn-block" href="https://whop.com/department-store-discounts/cvs-week-pass" data-i18n="join">Join</a>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg-logo"><img src="assets/cvs-logo.png" alt="CVS Pharmacy" /></div>
+        <h3 data-i18n="p2n">CVS Monthly</h3>
+        <p class="bill" data-i18n="p2b">per month</p>
+        <p class="desc" data-i18n="p2d">One store, refreshed every week. For steady savers who want to stay flexible month to month.</p>
+        <p class="price-note" data-i18n="price_note2">$29 per month</p>
+        <a class="btn btn-block" href="https://whop.com/department-store-discounts/cvs-monthly" data-i18n="join2">Join</a>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg-logo"><img src="assets/cvs-logo.png" alt="CVS Pharmacy" /></div>
+        <h3 data-i18n="p3n">CVS Annual</h3>
+        <p class="bill" data-i18n="p3b">per year</p>
+        <p class="desc" data-i18n="p3d">One store for a full year of weekly playbooks — no monthly subscription to hold or think about.</p>
+        <p class="price-note" data-i18n="price_note3">$199 per year</p>
+        <a class="btn btn-block" href="https://whop.com/department-store-discounts/cvs-annual" data-i18n="join3">Join</a>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg-logo"><img src="assets/cvs-logo.png" alt="CVS Pharmacy" /></div>
+        <h3 data-i18n="p4n">CVS Lifetime</h3>
+        <p class="bill" data-i18n="p4b">one-time</p>
+        <p class="desc" data-i18n="p4d">One payment and the playbooks keep coming. For committed runners who are done paying for access.</p>
+        <p class="price-note" data-i18n="price_note4">$399, one time</p>
+        <a class="btn btn-block" href="https://whop.com/department-store-discounts/cvs-lifetime" data-i18n="join4">Join</a>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg-logos"><img class="logo-cvs" src="assets/cvs-logo.png" alt="CVS Pharmacy" /><img class="logo-wal" src="assets/walgreens-logo.png" alt="Walgreens" /><img class="logo-dg" src="assets/dollar-general-logo.png" alt="Dollar General" /></div>
+        <span class="pill plain" data-i18n="waitlist">WAITLIST</span>
+        <h3 data-i18n="p5n">Multi-Store Bundle</h3>
+        <p class="bill" data-i18n="p5b">annual or lifetime</p>
+        <p class="desc" data-i18n="p5d">Every store system under one plan. Walgreens and Dollar General are in build and join the Bundle as they launch.</p>
+        <p class="price-note" data-i18n="price_note5">Waitlist. Not on sale yet.</p>
+        <a class="btn btn-block" href="https://whop.com/department-store-discounts/multi-store-bundle-waitlist" data-i18n="join_wait">Join the waitlist</a>
+      </div>
+
+      <div class="guarantee">
+        <h3 data-i18n="guar_h">The guarantee</h3>
+        <p data-i18n="guar_p">If a week's published math misses at the register, that week's plan is free to everyone who bought it. Automatically, before anyone asks. You do not file a claim. You do not write to support. The miss is posted on the scoreboard, the correction is written next to it, and the week costs you nothing.</p>
+        <p class="contact-line" data-i18n="guar_contact">Questions, or a refund: Transactionactionnetwork@gmail.com</p>
+      </div>
+
+      <div class="quiz" id="quiz">
+        <p style="font-size:14px;font-weight:800;letter-spacing:.1em;color:var(--ink2);margin:0" data-i18n="quiz_label">CHOOSE YOUR PLAN</p>
+        <h3 data-i18n="quiz_title">Not sure which package? Answer five questions.</h3>
+        <div class="quiz-progress"><i id="qbar"></i></div>
+
+        <div class="quiz-step on">
+          <p class="quiz-count" data-i18n="q1_count">QUESTION 1 OF 5</p>
+          <p class="quiz-q" data-i18n="q1_q">Which stores do you actually shop at?</p>
+          <p class="quiz-hint" data-i18n="q1_hint">Pick every store you would run deals at. Each store is its own system — pick more than one and the bundle usually wins.</p>
+          <div class="opts" data-q="stores">
+            <button type="button" class="opt" data-val="CVS"><span class="box"></span><img class="opt-logo" src="assets/cvs-logo.png" alt="CVS Pharmacy" /><span><b data-i18n="q1_o1b">CVS Pharmacy</b><small data-i18n="q1_o1s">ExtraBucks roll system</small></span></button>
+            <button type="button" class="opt" data-val="Walgreens"><span class="box"></span><img class="opt-logo opt-logo-wal" src="assets/walgreens-logo.png" alt="Walgreens" /><span><b data-i18n="q1_o2b">Walgreens — coming soon</b><small data-i18n="q1_o2s">Walgreens Cash + Register Rewards · in build</small></span></button>
+            <button type="button" class="opt" data-val="Dollar General"><span class="box"></span><img class="opt-logo" src="assets/dollar-general-logo.png" alt="Dollar General" /><span><b data-i18n="q1_o3b">Dollar General — coming soon</b><small data-i18n="q1_o3s">Saturday digital stack · in build</small></span></button>
+            <button type="button" class="opt" data-val="Not sure yet"><span class="box"></span><span><b data-i18n="q1_o4b">Not sure yet</b><small data-i18n="q1_o4s">Start with one store — CVS is the deepest system</small></span></button>
+          </div>
+          <div class="quiz-nav"><button type="button" class="btn btn-red" data-next data-i18n="cont">Continue</button></div>
+        </div>
+
+        <div class="quiz-step">
+          <p class="quiz-count" data-i18n="q2_count">QUESTION 2 OF 5</p>
+          <p class="quiz-q" data-i18n="q2_q">What's the money for?</p>
+          <p class="quiz-hint" data-i18n="q2_hint">This decides whether the Scorer or the store planners matter more to you.</p>
+          <div class="opts" data-q="goal" data-single="1">
+            <button type="button" class="opt radio" data-val="save"><span class="box"></span><span><b data-i18n="q2_o1b">Cut my household bills</b><small data-i18n="q2_o1s">Detergent, toothpaste, paper goods — stock the house for less</small></span></button>
+            <button type="button" class="opt radio" data-val="resell"><span class="box"></span><span><b data-i18n="q2_o2b">Resell clearance for profit</b><small data-i18n="q2_o2s">Buy low, flip it, keep the spread</small></span></button>
+            <button type="button" class="opt radio" data-val="both"><span class="box"></span><span><b data-i18n="q2_o3b">Both</b><small data-i18n="q2_o3s">Use what I need, sell the rest</small></span></button>
+          </div>
+          <div class="quiz-nav"><button type="button" class="btn" data-back data-i18n="back">Back</button><button type="button" class="btn btn-red" data-next data-i18n="cont2">Continue</button></div>
+        </div>
+
+        <div class="quiz-step">
+          <p class="quiz-count" data-i18n="q3_count">QUESTION 3 OF 5</p>
+          <p class="quiz-q" data-i18n="q3_q">How often will you run deals?</p>
+          <p class="quiz-hint" data-i18n="q3_hint">Deals reset weekly. Be honest — this is the biggest factor in which tier pays for itself.</p>
+          <div class="opts" data-q="freq" data-single="1">
+            <button type="button" class="opt radio" data-val="once"><span class="box"></span><span><b data-i18n="q3_o1b">Just want to try it once</b><small data-i18n="q3_o1s">One week, one run, see if it works for me</small></span></button>
+            <button type="button" class="opt radio" data-val="few"><span class="box"></span><span><b data-i18n="q3_o2b">A few times a month</b><small data-i18n="q3_o2s">When a good week lines up with what I need</small></span></button>
+            <button type="button" class="opt radio" data-val="weekly"><span class="box"></span><span><b data-i18n="q3_o3b">Every week</b><small data-i18n="q3_o3s">This is a routine — or a side income</small></span></button>
+          </div>
+          <div class="quiz-nav"><button type="button" class="btn" data-back data-i18n="back2">Back</button><button type="button" class="btn btn-red" data-next data-i18n="cont3">Continue</button></div>
+        </div>
+
+        <div class="quiz-step">
+          <p class="quiz-count" data-i18n="q4_count">QUESTION 4 OF 5</p>
+          <p class="quiz-q" data-i18n="q4_q">How do you want to pay for access?</p>
+          <p class="quiz-hint" data-i18n="q4_hint">Same playbooks either way — this is about how you hold the subscription.</p>
+          <div class="opts" data-q="pay" data-single="1">
+            <button type="button" class="opt radio" data-val="low"><span class="box"></span><span><b data-i18n="q4_o1b">Lowest cost to start</b><small data-i18n="q4_o1s">Keep the upfront small, even if it costs more over time</small></span></button>
+            <button type="button" class="opt radio" data-val="value"><span class="box"></span><span><b data-i18n="q4_o2b">Best long-term value</b><small data-i18n="q4_o2s">Pay once for the year and stop thinking about it</small></span></button>
+            <button type="button" class="opt radio" data-val="never"><span class="box"></span><span><b data-i18n="q4_o3b">Never pay again</b><small data-i18n="q4_o3s">One payment, mine forever</small></span></button>
+          </div>
+          <div class="quiz-nav"><button type="button" class="btn" data-back data-i18n="back3">Back</button><button type="button" class="btn btn-red" data-next data-i18n="cont4">Continue</button></div>
+        </div>
+
+        <div class="quiz-step">
+          <p class="quiz-count" data-i18n="q5_count">QUESTION 5 OF 5</p>
+          <p class="quiz-q" data-i18n="q5_q">Where are you starting from?</p>
+          <p class="quiz-hint" data-i18n="q5_hint">Last one. This sets how much hand-holding your playbook includes.</p>
+          <div class="opts" data-q="level" data-single="1">
+            <button type="button" class="opt radio" data-val="new"><span class="box"></span><span><b data-i18n="q5_o1b">Brand new</b><small data-i18n="q5_o1s">I've never stacked coupons or rolled rewards</small></span></button>
+            <button type="button" class="opt radio" data-val="before"><span class="box"></span><span><b data-i18n="q5_o2b">I've couponed before</b><small data-i18n="q5_o2s">I know the basics — I want the math done for me</small></span></button>
+            <button type="button" class="opt radio" data-val="reseller"><span class="box"></span><span><b data-i18n="q5_o3b">I already resell</b><small data-i18n="q5_o3s">I want faster BUY / NO BUY calls and weekly deal flow</small></span></button>
+          </div>
+          <div class="quiz-nav"><button type="button" class="btn" data-back data-i18n="back4">Back</button><button type="button" class="btn btn-red" data-next data-i18n="show_pkg">Show my package</button></div>
+        </div>
+
+        <div class="quiz-step">
+          <span class="pill" data-i18n="res_badge">Your recommended package</span>
+          <p class="result-name" id="r-name">—</p>
+          <p class="result-term" id="r-term">—</p>
+          <h4 data-i18n="res_why">Why this one</h4>
+          <ul id="r-why"></ul>
+          <h4 data-i18n="res_inc">What's in it</h4>
+          <ul id="r-inc"></ul>
+          <a id="r-join" class="btn btn-red btn-block" href="https://whop.com/department-store-discounts/cvs-week-pass" style="margin:0 0 14px" data-i18n="join">Join</a>
+          <p class="small" style="color:var(--ink2);font-size:15px" data-i18n="res_note">Checkout opens at launch on the Toolkit's own dedicated Whop storefront — its own shop, set up just for this product.</p>
+          <div class="quiz-nav">
+            <button type="button" class="btn" id="r-retake" data-i18n="res_retake">Retake the quiz</button>
+            <button type="button" class="btn" id="r-compare" data-i18n="res_compare">Compare all packages</button>
+          </div>
+        </div>
+
+      </div>
+    </div></div></div>
+  </section>
+
+  <!-- ============ CHAPTER 8 · THE DETAILS, IN PLAIN TEXT ============ -->
+  <section class="chapter" id="ch-details" data-chapter>
+    <button type="button" class="ch-head" aria-expanded="false"><span class="t" data-i18n="ch8_t">The details, in plain text</span><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="ch-body"><div class="ch-inner"><div class="ch-pad plain">
+      <h3 data-i18n="d_h1">What this is</h3>
+      <p data-i18n="d_p1">Department Store Discounts publishes a weekly CVS plan: the items to buy, the digital coupons to clip, the order to run the transactions in, and the exact out-of-pocket the plan produces. The plan is compiled from the store's own published material — the CVS weekly ad, the digital coupons offered in the CVS app, and the published rules of the ExtraBucks program. Nothing in the plan is estimated by a person guessing, and nothing is written by an AI. A deterministic program reads the week's official prices and coupon values, applies the coupons in the order that makes the ExtraBucks roll work, and adds the result. Code computes. People check.</p>
+      <h3 data-i18n="d_h2">The check</h3>
+      <p data-i18n="d_p2">Before a deal enters the plan, it passes a 7-point check: the expected value of the transaction, how fast the item moves, whether the coupon stack is real and current, whether the ExtraBucks roll closes, what the net cost is against the shelf price, whether the figures come from the current week's published ad, and whether the first transaction in the sequence is the one most certain to match at the register. A deal that fails any point does not enter the plan. It goes on the Skip List, with the reason stated.</p>
+      <h3 data-i18n="d_h3">Where the numbers come from</h3>
+      <p data-i18n="d_p3">The figures on this page are computed exactly from the official CVS ad and the published coupon terms for each week. They are not estimates and they are not predictions. The prices, coupon values, and ExtraBucks amounts are taken directly from what CVS published, and the plan adds them in order. What can differ is your store: stock varies by location, and some stores price items differently. When a register total differs from the plan, the scoreboard prints both totals, what we changed is written next to them, and that week is free to everyone who bought it. That is how any difference is answered for.</p>
+      <p data-i18n="vary_note">Your store's stock and prices can differ. If your register total differs from the plan, send the receipt. The scoreboard prints both totals, and a week that misses is free.</p>
+      <h3 data-i18n="d_h4">The worked example, to the cent</h3>
+      <p data-i18n="d_p4">Week of Nov 15–21, planner output. Shelf total: $151.34. Coupons and ExtraBucks applied in plan order: $107.88. Out of pocket: $43.46. ExtraBucks left over for the following week: $8.00. The arithmetic is $151.34 minus $107.88 equals $43.46. The $8.00 in ExtraBucks is not subtracted from the $43.46; it is value carried forward, and the plan for the following week spends it. Source: From the official CVS ad and coupon terms for Nov 15–21.</p>
+      <p data-i18n="d_p5">Week of Nov 22–28, full plan. Shelf total: $96.92. Out of pocket: $63.92. Difference: $33.00. ExtraBucks left over: $8.00. From the official CVS ad and coupon terms for Nov 22–28, and passed through the same 7-point check.</p>
+      <p data-i18n="d_p6">The free deal. Colgate Optic White Stain Fighter, 2 at $4.00 each: $8.00. ExtraBucks returned on the purchase of 2: $5.00. Net cost: $8.00 minus $5.00 equals $3.00, before any digital coupon on the buyer's own account. Digital coupons vary by account; a buyer with a Colgate digital on her account pays less. From the official CVS ad and coupon terms for this week.</p>
+      <h3 data-i18n="d_h5">What is not yet verified</h3>
+      <p data-i18n="d_p7">Three things, stated plainly. First, no register receipt exists yet for any plan published here; the scoreboard's register column is empty because the first run has not happened. Second, store stock varies by location, and a plan cannot guarantee that a given store has a given item on a given day; the plan shows the math per deal so an equivalent item can be substituted. Third, the stores change their program terms and their weekly offers without notice to us; each plan is built from that week's published material and is not carried forward into a later week.</p>
+      <h3 data-i18n="d_h6">The guarantee, in plain terms</h3>
+      <p data-i18n="d_p8">If a week's published math misses at the register, that week's plan is free to everyone who bought it, automatically, before anyone asks. There is no claim form. The miss, the register total, and the correction are posted on the scoreboard on this page.</p>
+      <h3 data-i18n="d_h7">Who stands behind this</h3>
+      <p data-i18n="d_p9">No face and no name are used as a brand here, by decision. Accountability is a stamp: every plan is dated and signed Checked, A. The position of the person who built this is stated, not confessed: I built the map. You walk the road. I publish every miss. Sales are handled by the storefront named Department Store Discounts on Whop, a shop set up for this product alone. This page is not affiliated with CVS Pharmacy, Walgreens, or Dollar General.</p>
+    </div></div></div>
+  </section>
+
+  <!-- ============ CHAPTER 9 · QUESTIONS ============ -->
+  <section class="chapter" id="ch-questions" data-chapter>
+    <button type="button" class="ch-head" aria-expanded="false"><span class="t" data-i18n="ch9_t">Questions</span><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="ch-body"><div class="ch-inner"><div class="ch-pad">
+      <div class="acc" id="faq-acc">
+        <div class="acc-item open">
+          <button type="button" class="acc-q"><span data-i18n="mq1_q">How is this different from free deal pages?</span><span class="pm">–</span></button>
+          <div class="acc-a" data-i18n="mq1_a">Free pages post raw deals. Here, every deal passes a 7-point math check — expected value, sell-through, coupon stack, ExtraBucks roll — and arrives as one ordered plan, not a feed.</div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-q"><span data-i18n="mq2_q">How often are new plans shared?</span><span class="pm">+</span></button>
+          <div class="acc-a" data-i18n="mq2_a">One full CVS plan every week, plus the free deal of the week in the group first.</div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-q"><span data-i18n="mq3_q">Is it worth the price?</span><span class="pm">+</span></button>
+          <div class="acc-a" data-i18n="mq3_a">Every plan publishes its full receipt math before you buy the week: shelf total, coupons, ExtraBucks, out of pocket. Judge the week by its numbers.</div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-q"><span data-i18n="mq4_q">Can I cancel anytime?</span><span class="pm">+</span></button>
+          <div class="acc-a" data-i18n="mq4_a">You can cancel anytime.</div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-q"><span data-i18n="mq5_q">Does this cover my store?</span><span class="pm">+</span></button>
+          <div class="acc-a" data-i18n="mq5_a">Plans are built on national CVS weekly deals and digital coupons. Your store's stock varies, and the plan shows the math for each deal so you can swap equivalents.</div>
+        </div>
+      </div>
+
+      <p class="faq-h" data-i18n="faq2_title">More questions</p>
+      <details class="v1faq"><summary data-i18n="fq1_q">Do I need to hunt for coupons myself?</summary><div class="a" data-i18n="fq1_a">No. Each weekly playbook lists the exact digital coupons to clip in the store's app before you go, the items and quantities to buy, and the transaction order. You follow the directions — the compiling and the math are already done.</div></details>
+      <details class="v1faq"><summary data-i18n="fq2_q">How much can I actually save?</summary><div class="a" data-i18n="fq2_a">The playbooks are built around baskets where $50–$100 of spending lands at 50–80%+ off. The worked example on this page — calculated by the CVS planner itself — turns $151.34 of retail value into $43.46 out of pocket, with $8 in ExtraBucks left over. Results vary by week and by which deals you run; the planner shows your exact total before you ever leave the house.</div></details>
+      <details class="v1faq"><summary data-i18n="fq3_q">When do new playbooks arrive?</summary><div class="a" data-i18n="fq3_a">CVS and Walgreens ad weeks start on Sunday, and Dollar General's $5 off $25 stack is a Saturday play. Subscription packages (Monthly, Annual, Lifetime, and the Bundle) get the new planner as each store's week opens. The One-Time package covers a single week only.</div></details>
+      <details class="v1faq"><summary data-i18n="fq4_q">Does Dollar General work the same for everyone?</summary><div class="a" data-i18n="fq4_a">No — and the playbook says so up front. Dollar General digital coupons vary by account, so the DG planner shows you the full stack and the math, and you confirm each digital is in your own myDG account before you shop. CVS ExtraBucks and Walgreens rewards follow published program rules, so those rolls are exact.</div></details>
+      <details class="v1faq"><summary data-i18n="fq5_q">Can I use this for reselling, not just my own house?</summary><div class="a" data-i18n="fq5_a">Yes — that's what the Clearance Scorer is for. It runs any clearance item through seven gates (demand, sell-through, margin against resale comps, lot profit) on both local Marketplace and eBay, and only calls BUY when all seven pass. The store planners then feed it a steady flow of low-cost stock.</div></details>
+      <details class="v1faq"><summary data-i18n="fq6_q">Where do I check out?</summary><div class="a" data-i18n="fq6_a">Packages are sold through the Clearance Arbitrage Toolkit's own dedicated storefront on Whop — a shop set up for this product alone, separate from any other business. The listings go up there at launch, with the final tier prices posted on each product page. Take the quiz now so you know exactly which package to grab when it drops.</div></details>
+      <details class="v1faq"><summary data-i18n="fq7_q">Why Whop instead of paying right here?</summary><div class="a" data-i18n="fq7_a">So there's nothing here to hack. This page is a static guide — it never sees, processes, or stores your card details, and there's no payment server or account database of ours behind it for anyone to breach or run up bills on. Whop handles the checkout, the payment security, and delivering your access, and charges a fee for it — a fair trade while the Toolkit grows, and one less system to secure.</div></details>
+    </div></div></div>
+  </section>
+
+  <footer>
+    <p data-i18n="foot_1"><strong>Department Store Discounts</strong> — the Clearance Arbitrage Toolkit's storefront: weekly deal playbooks and a clearance scorer. CVS live first; Walgreens and Dollar General in build.</p>
+    <p data-i18n="foot_2">Not affiliated with CVS Pharmacy, Walgreens, or Dollar General. Store rewards programs change their terms and weekly deals rotate; each weekly playbook is built from that week's published deals. Your store's stock and prices can differ. Dollar General digital coupons vary by account.</p>
+    <p data-i18n="foot_contact">Questions, or a refund: Transactionactionnetwork@gmail.com</p>
+  </footer>
+</div>
+
+<!-- print-only copy of the sheet -->
+<div id="print-area"></div>
+
+<script>
+/* ================= I18N ================= */
+var T = {
+es: {
+anchor:"Ya provees. <strong>Solo hacemos que la tienda deje de cobrarte por hacerlo.</strong>",
+h1a:"El plan de CVS de la semana,", h1b:"ya hecho por ti.",
+banner_sub:"Qué comprar, qué cupones recortar, cuánto vas a pagar — todo resuelto antes de salir de casa. Nada de cuentas en el pasillo. Nada de créditos de IA. Nada de quedarte sin dinero a mitad de la compra por una oferta que nunca estuvo activa en tu tienda.",
+banner_foot:"Department Store Discounts · CVS primero · Dollar General y Walgreens después",
+optin_h:"El Sunday Drop gratis", optin_p:"Un correo cada domingo. La oferta gratis de la semana y los números de la semana, primero en el grupo y en tu correo. No se necesita tarjeta.",
+optin_ph:"Tu correo electrónico", optin_btn:"Envíame la oferta gratis",
+optin_note:"El botón abre tu aplicación de correo con la solicitud lista para enviar. Nada se guarda en esta página.",
+sc_plan:"Ver el plan de esta semana", sc_score:"Califica una oferta",
+ch1_t:"Esta semana", week_lede:"El plan es una hoja de papel. Imprímela, marca las casillas con un bolígrafo y llévala a la tienda.",
+sheet_title:"Plan de CVS — semana del 15 al 21 de nov.", sheet_sub:"Department Store Discounts · Ejemplo resuelto del planificador",
+stamp_checked:"Revisado", stamp_date:"15–21 de nov.", sheet_source:"Precios y ExtraBucks del anuncio oficial de CVS.", source_label:"Fuente", source_label2:"Fuente", source_sheet:"Del anuncio oficial de CVS y las condiciones de cupones para el 15 al 21 de nov.", source_week2:"Del anuncio oficial de CVS y las condiciones de cupones para el 22 al 28 de nov.", source_free:"Del anuncio oficial de CVS y las condiciones de cupones de esta semana.", vary_note:"El stock y los precios de tu tienda pueden variar. Si tu total en caja difiere del plan, envía el recibo. El marcador publica ambos totales, y la semana que no se cumple es gratis.",
+step1:"Recorta los cupones digitales de la semana en la app de CVS antes de salir de casa.",
+step2:"Toma la primera transacción primero. El plan está ordenado para que el artículo más seguro de coincidir en caja vaya primero.",
+step3:"Corre cada transacción en el orden indicado. Los ExtraBucks ganados en una transacción pagan parte de la siguiente.",
+step4:"Paga el total de abajo. Si la caja dice otra cosa, guarda el recibo. Ese recibo es como se corrige el plan.",
+step5:"Guarda los ExtraBucks restantes. Pasan al plan de la próxima semana.",
+t_shelf:"Total en estante", t_coupons:"Cupones y ExtraBucks, aplicados en el orden del plan", t_pay:"Tú pagas", t_eb:"ExtraBucks restantes",
+t_status:"Estado de cada cifra de arriba", t_status2:"Estado de cada cifra de arriba",
+kitchen:"Muéstrale esto a quien maneja el dinero contigo. Los números son el argumento.",
+print_btn:"Imprimir esta hoja",
+week2_k:"Esta semana — 22–28 de nov. · plan completo", week2_eb:"$8 en ExtraBucks restantes",
+week2_cap:"Total en estante a gasto real del plan completo, revisado con la pantalla de 7 puntos antes de publicarse.",
+ch2_t:"La oferta gratis", free_lede:"Una oferta completa, regalada entera, cada semana. Esta es gratis compres o no compres nunca nada aquí.",
+free_title:"Colgate Optic White Stain Fighter", free_week:"Oferta gratis de la semana", stamp_checked2:"Revisado",
+free_s1:"Compra 2 a $4.00 cada uno. Total en estante $8.00.",
+free_s2:"Recibe $5 en ExtraBucks al comprar 2.",
+free_s3:"Revisa la app de CVS por un cupón digital de Colgate en tu propia cuenta antes de comprar. Los digitales varían por cuenta, y cualquier digital que tengas baja lo que pagas.",
+free_net:"Costo neto después de ExtraBucks",
+free_note:"Del anuncio oficial de CVS y las condiciones de cupones de esta semana. Revisado línea por línea antes de publicarse.",
+free_link:"Esta oferta es gratis en Department Store Discounts.",
+ch3_t:"Qué incluye", inside_lede:"Seis piezas. Un solo trabajo: entras, sigues el plan, pagas menos.",
+t1n:"Plan Semanal de CVS", t1d:"Todas las ofertas de la semana combinadas en una sola compra, en orden.",
+t2n:"Revisión de Recibo", t2d:"Manda cualquier oferta. Recibe el gasto real, gratis.",
+t3n:"Revisión de 7 Puntos", t3d:"Cada oferta pasa siete filtros de cuentas antes de entrar al plan.",
+t4n:"Oferta Gratis de la Semana", t4d:"Una oferta completa regalada cada semana, sin registrarte.",
+t5n:"La Lista de Saltar", t5d:"Las ofertas que todos publicaron y que NO debes comprar, y por qué.",
+t6n:"El Marcador", t6d:"El plan contra los totales reales de caja, publicado cada semana. Errores incluidos.",
+ch4_t:"La prueba",
+l1_tag:"Capa uno · Prueba de concepto", l1_h:"Los datos",
+l1_p:"El ejemplo resuelto de arriba fue calculado por el planificador de CVS con el anuncio oficial de CVS del 15 al 21 de nov.: $151.34 de producto por $43.46 de gasto, con $8.00 en ExtraBucks restantes. Del anuncio oficial de CVS y las condiciones de cupones para el 15 al 21 de nov.",
+l2_tag:"Capa dos · La estrategia en el mundo real", l2_h:"Los creadores la están corriendo, con crédito",
+l2_p:"Esta estrategia es pública. Creadores en todas las redes la corren, y sus compras se publican aquí con crédito y con nuestra revisión de cuentas encima. Un creador mostrado aquí no es miembro de esta comunidad. La gente está usando la estrategia — eso es todo lo que sus recibos prueban, y es suficiente.",
+l2_ex:"Un ejemplo revisado: una compra de Walgreens publicada en línea decía unos $11 netos por unos $60 de producto. Revisada línea por línea, la cuenta de caja la pone más cerca de $27 de gasto. El error fue contar los Register Rewards al ganarlos y otra vez al gastarlos.",
+l3_tag:"Capa tres · Prueba de comunidad", l3_h:"Proveedoras Fundadoras",
+l3_p:"Las primeras Proveedoras reciben su primer plan gratis. A cambio, cada una manda una foto: su recibo de caja junto al plan. Esos recibos se publican aquí, desde la primera compra, y son la forma en que se muestra y se responde por cualquier diferencia entre el plan y un total de caja.",
+sb_h:"El marcador", sb_sub:"El plan, el total de caja y qué cambiamos. Publicado cada semana, errores incluidos.",
+sb_c1:"El plan — del anuncio oficial de CVS", sb_c2:"Total de caja", sb_c3:"Qué cambiamos",
+sb_r1a:"Semana del 15 al 21 de nov.: $43.46 de gasto por $151.34 de producto, $8.00 en ExtraBucks restantes. Del anuncio oficial de CVS y las condiciones de cupones para el 15 al 21 de nov.",
+sb_r1b:"Todavía no hay total de caja. Esta columna se llena cuando la primera Proveedora corra un plan y mande el recibo.",
+sb_r1c:"Nada todavía. Cuando un número falle, la corrección se escribe aquí en la semana en que ocurra, y el plan de esa semana es gratis para todos los que lo compraron.",
+founder_line:"Yo construí el mapa. Tú caminas el camino. Yo publico cada error.",
+founder_p1:"Esto se construyó en un escritorio, por una persona que no podía pagar correr las ofertas él mismo. No hay recibos suyos en esta página, y no los habrá. La prueba aquí son los datos, los creadores corriendo la estrategia a la vista, y las Proveedoras cuyos recibos llenarán el marcador.",
+founder_p2:"Esta estrategia no es nuestra y no vamos a fingir que lo es. Muchos creadores la corren gratis, y te pasamos sus nombres con gusto. Lo que se vende aquí es el plan: organizado, revisado y hecho por ti.",
+stamp_label:"Cada plan lleva fecha y firma:",
+ch5_t:"Califica una oferta", scorer_lede:"Califica una oferta antes de comprarla.",
+scorer_sub:"Una probada de la revisión de 7 puntos que pasa cada oferta del plan. Escribe cualquier oferta — las cuentas corren con tus números, aquí mismo.",
+sc_shelf:"Precio en estante", sc_coupon:"Ahorro en cupones", sc_pay:"Lo que pagarías en caja", sc_eb:"ExtraBucks que ganas de vuelta",
+sc_oop:"Gasto neto real", sc_pct:"Del precio en estante", sc_save:"Te quedas con",
+sc_verdict_under:"Menos de la mitad del precio en estante — ese es el nivel que una oferta debe superar para entrar al plan semanal.",
+ch6_t:"Hazlo tú misma",
+diy_lede:"Todo esto lo puedes hacer tú misma. La gente lo hace. Esto es lo que cuesta.",
+diy_1:"Horas cada semana. El anuncio, las bases de cupones, las publicaciones de combinaciones, las variaciones por región — leído, comparado y ordenado a mano, cada domingo, antes de que las buenas ofertas se agoten.",
+diy_2:"Tus propias herramientas. Si le pides a una IA que haga las cuentas, gastas tus propios créditos, y la respuesta solo es tan buena como lo que se le dio. Los números de los influencers suelen ser correctos para su región y equivocados para la tuya.",
+diy_3:"La caja es donde se cobran los errores. Un plan equivocado por unos pocos dólares es un plan que se queda sin dinero a mitad de la compra, con el carrito lleno y una fila detrás de ti.",
+diy_4:"Hay otra forma en que la gente paga por esto. Un servicio competidor cobra $75 al mes y te da pistas para perseguir — la cacería sigue siendo tuya. Aquí, el plan llega terminado. Entras y lo sigues.",
+ch7_t:"Paquetes", pkg_lede:"Un sistema por tienda en cada producto. CVS abre primero. Walgreens y Dollar General se suman con el Paquete cuando lancen.",
+start_here:"EMPIEZA AQUÍ", p1n:"Pase Semanal Único de CVS", p1b:"una semana", p1d:"Corre primero el plan de esta semana. La guía de una tienda para una semana completa. Prueba el sistema de principio a fin con una compra real.",
+price_note:"$15, pago único", price_note2:"$29 por mes", price_note3:"$199 por año", price_note4:"$399, pago único", price_note5:"Lista de espera. Aún no está a la venta.",
+join:"Unirme", join2:"Unirme", join3:"Unirme", join4:"Unirme",
+p2n:"CVS Mensual", p2b:"por mes", p2d:"Una tienda, actualizada cada semana. Para quien ahorra seguido y quiere flexibilidad mes a mes.",
+p3n:"CVS Anual", p3b:"por año", p3d:"Una tienda por un año completo de guías semanales — sin suscripción mensual en qué pensar.",
+p4n:"CVS De por Vida", p4b:"pago único", p4d:"Un solo pago y las guías siguen llegando. Para quien corre ofertas seguido y ya no quiere pagar acceso.",
+waitlist:"LISTA DE ESPERA", p5n:"Paquete Multi-Tienda", p5b:"anual o de por vida", p5d:"Todos los sistemas de tiendas en un solo plan. Walgreens + Dollar General están en construcción y se suman al Paquete cuando lancen.",
+join_wait:"Unirme a la lista",
+guar_h:"La garantía", guar_p:"Si las cuentas publicadas de una semana fallan en la caja, el plan de esa semana es gratis para todos los que lo compraron. Automáticamente, antes de que nadie lo pida. No presentas una reclamación. No escribes a soporte. El error se publica en el marcador, la corrección se escribe al lado, y esa semana no te cuesta nada.",
+guar_contact:"Preguntas, o un reembolso: Transactionactionnetwork@gmail.com",
+quiz_label:"ELIGE TU PLAN", quiz_title:"¿No sabes qué paquete? Responde cinco preguntas.",
+q1_count:"PREGUNTA 1 DE 5", q1_q:"¿En qué tiendas compras de verdad?", q1_hint:"Elige cada tienda donde correrías ofertas. Cada tienda es su propio sistema — elige más de una y el paquete suele ganar.",
+q1_o1b:"CVS Pharmacy", q1_o1s:"Sistema de giro de ExtraBucks", q1_o2b:"Walgreens — muy pronto", q1_o2s:"Walgreens Cash + Register Rewards · en construcción", q1_o3b:"Dollar General — muy pronto", q1_o3s:"Combinación digital de sábado · en construcción", q1_o4b:"Todavía no sé", q1_o4s:"Empieza con una tienda — CVS es el sistema más completo",
+q2_count:"PREGUNTA 2 DE 5", q2_q:"¿Para qué es el dinero?", q2_hint:"Esto decide si el Evaluador o los planificadores de tienda importan más para ti.",
+q2_o1b:"Bajar los gastos de mi casa", q2_o1s:"Detergente, pasta de dientes, papel — llenar la casa por menos", q2_o2b:"Revender liquidaciones con ganancia", q2_o2s:"Comprar barato, venderlo, quedarme con la diferencia", q2_o3b:"Las dos cosas", q2_o3s:"Uso lo que necesito y vendo el resto",
+q3_count:"PREGUNTA 3 DE 5", q3_q:"¿Cada cuánto correrías ofertas?", q3_hint:"Las ofertas se renuevan cada semana. Sé honesto — es el factor más grande para saber qué nivel se paga solo.",
+q3_o1b:"Solo quiero probarlo una vez", q3_o1s:"Una semana, una compra, a ver si me funciona", q3_o2b:"Algunas veces al mes", q3_o2s:"Cuando una buena semana coincide con lo que necesito", q3_o3b:"Cada semana", q3_o3s:"Esto es una rutina — o un ingreso extra",
+q4_count:"PREGUNTA 4 DE 5", q4_q:"¿Cómo quieres pagar el acceso?", q4_hint:"Las mismas guías de cualquier forma — esto es sobre cómo mantienes la suscripción.",
+q4_o1b:"El costo inicial más bajo", q4_o1s:"Empezar con poco, aunque cueste más con el tiempo", q4_o2b:"El mejor valor a largo plazo", q4_o2s:"Paga una vez al año y deja de pensar en ello", q4_o3b:"No pagar nunca más", q4_o3s:"Un solo pago, mío para siempre",
+q5_count:"PREGUNTA 5 DE 5", q5_q:"¿Desde dónde empiezas?", q5_hint:"Es la última. Esto define cuánta guía paso a paso incluye tu paquete.",
+q5_o1b:"Desde cero", q5_o1s:"Nunca he combinado cupones ni girado recompensas", q5_o2b:"Ya he usado cupones", q5_o2s:"Sé lo básico — quiero las cuentas hechas por mí", q5_o3b:"Ya revendo", q5_o3s:"Quiero decisiones COMPRA / NO COMPRA más rápidas y ofertas cada semana",
+cont:"Continuar", cont2:"Continuar", cont3:"Continuar", cont4:"Continuar", back:"Atrás", back2:"Atrás", back3:"Atrás", back4:"Atrás", show_pkg:"Ver mi paquete",
+res_badge:"Tu paquete recomendado", res_why:"Por qué este", res_inc:"Qué incluye", res_retake:"Repetir el quiz", res_compare:"Comparar todos los paquetes",
+res_note:"El pago abre en el lanzamiento en la tienda propia del Toolkit en Whop — su propia tienda, creada solo para este producto.",
+ch8_t:"Los detalles, en texto claro",
+d_h1:"Qué es esto", d_p1:"Department Store Discounts publica un plan semanal de CVS: los artículos a comprar, los cupones digitales a recortar, el orden para correr las transacciones y el gasto exacto que produce el plan. El plan se arma con el material publicado por la propia tienda — el anuncio semanal de CVS, los cupones digitales ofrecidos en la app de CVS y las reglas publicadas del programa ExtraBucks. Nada en el plan es la estimación de una persona adivinando, y nada lo escribe una IA. Un programa determinista lee los precios oficiales de la semana y los valores de los cupones, aplica los cupones en el orden que hace funcionar el giro de ExtraBucks y suma el resultado. El código calcula. La gente revisa.",
+d_h2:"La revisión", d_p2:"Antes de que una oferta entre al plan, pasa una revisión de 7 puntos: el valor esperado de la transacción, qué tan rápido se mueve el artículo, si la combinación de cupones es real y actual, si el giro de ExtraBucks cierra, cuál es el costo neto contra el precio en estante, si las cifras vienen del anuncio publicado de la semana actual, y si la primera transacción de la secuencia es la más segura de coincidir en caja. Una oferta que falla cualquier punto no entra al plan. Va a la Lista de Saltar, con la razón indicada.",
+d_h3:"De dónde vienen los números", d_p3:"Las cifras de esta página se calculan exactamente a partir del anuncio oficial de CVS y las condiciones de cupones publicadas de cada semana. No son estimaciones ni predicciones. Los precios, los valores de los cupones y los montos de ExtraBucks se toman directamente de lo que CVS publicó, y el plan los suma en orden. Lo que puede variar es tu tienda: el stock varía por ubicación, y algunas tiendas fijan precios distintos para algunos artículos. Cuando un total de caja difiere del plan, el marcador publica ambos totales, el cambio se escribe al lado, y esa semana es gratis para todos los que la compraron. Así se responde por cualquier diferencia.",
+d_h4:"El ejemplo resuelto, al centavo", d_p4:"Semana del 15 al 21 de nov., salida del planificador. Total en estante: $151.34. Cupones y ExtraBucks aplicados en el orden del plan: $107.88. Gasto: $43.46. ExtraBucks restantes para la semana siguiente: $8.00. La cuenta es $151.34 menos $107.88 igual a $43.46. Los $8.00 en ExtraBucks no se restan de los $43.46; son valor que pasa adelante, y el plan de la semana siguiente los gasta. Fuente: del anuncio oficial de CVS y las condiciones de cupones para el 15 al 21 de nov.",
+d_p5:"Semana del 22 al 28 de nov., plan completo. Total en estante: $96.92. Gasto: $63.92. Diferencia: $33.00. ExtraBucks restantes: $8.00. Del anuncio oficial de CVS y las condiciones de cupones para el 22 al 28 de nov., y pasado por la misma revisión de 7 puntos.",
+d_p6:"La oferta gratis. Colgate Optic White Stain Fighter, 2 a $4.00 cada uno: $8.00. ExtraBucks devueltos por la compra de 2: $5.00. Costo neto: $8.00 menos $5.00 igual a $3.00, antes de cualquier cupón digital en la cuenta propia de la compradora. Los cupones digitales varían por cuenta; una compradora con un digital de Colgate en su cuenta paga menos. Del anuncio oficial de CVS y las condiciones de cupones de esta semana.",
+d_h5:"Lo que aún no está verificado", d_p7:"Tres cosas, dichas claramente. Primero, aún no existe ningún recibo de caja para ningún plan publicado aquí; la columna de caja del marcador está vacía porque la primera compra no ha ocurrido. Segundo, el inventario varía por tienda, y un plan no puede garantizar que una tienda dada tenga un artículo dado en un día dado; el plan muestra las cuentas por oferta para que se pueda sustituir un artículo equivalente. Tercero, las tiendas cambian las condiciones de sus programas y sus ofertas semanales sin avisarnos; cada plan se arma con el material publicado de esa semana y no se traslada a una semana posterior.",
+d_h6:"La garantía, en términos claros", d_p8:"Si las cuentas publicadas de una semana fallan en la caja, el plan de esa semana es gratis para todos los que lo compraron, automáticamente, antes de que nadie lo pida. No hay formulario de reclamación. El error, el total de caja y la corrección se publican en el marcador de esta página.",
+d_h7:"Quién responde por esto", d_p9:"Aquí no se usa ninguna cara ni ningún nombre como marca, por decisión. La responsabilidad es un sello: cada plan lleva fecha y la firma Revisado, A. La posición de la persona que construyó esto se declara, no se confiesa: Yo construí el mapa. Tú caminas el camino. Yo publico cada error. Las ventas las maneja la tienda llamada Department Store Discounts en Whop, una tienda creada solo para este producto. Esta página no está afiliada a CVS Pharmacy, Walgreens ni Dollar General.",
+ch9_t:"Preguntas",
+mq1_q:"¿En qué se diferencia de las páginas de ofertas gratis?", mq1_a:"Las páginas gratis publican ofertas sueltas. Aquí, cada oferta pasa una revisión de 7 puntos — valor esperado, rotación, combinación de cupones, giro de ExtraBucks — y llega como un solo plan ordenado, no como un muro.",
+mq2_q:"¿Cada cuánto salen planes nuevos?", mq2_a:"Un plan completo de CVS cada semana, más la oferta gratis de la semana primero en el grupo.",
+mq3_q:"¿Vale lo que cuesta?", mq3_a:"Cada plan publica las cuentas completas del recibo antes de que compres la semana: total en estante, cupones, ExtraBucks, gasto real. Juzga la semana por sus números.",
+mq4_q:"¿Puedo cancelar cuando quiera?", mq4_a:"Puedes cancelar cuando quieras.",
+mq5_q:"¿Esto cubre mi tienda?", mq5_a:"Los planes se arman con las ofertas nacionales semanales de CVS y sus cupones digitales. El inventario de tu tienda varía, y el plan muestra las cuentas de cada oferta para que puedas cambiar equivalentes.",
+faq2_title:"Más preguntas",
+fq1_q:"¿Tengo que buscar los cupones yo mismo?", fq1_a:"No. Cada guía semanal lista los cupones digitales exactos para recortar en la app de la tienda antes de ir, los productos y cantidades a comprar, y el orden de las transacciones. Tú sigues las instrucciones — la recopilación y las cuentas ya están hechas.",
+fq2_q:"¿Cuánto puedo ahorrar de verdad?", fq2_a:"Las guías se arman con canastas donde $50–$100 de gasto caen a 50–80%+ de descuento. El ejemplo de esta página — calculado por el propio planificador de CVS — convierte $151.34 de valor en $43.46 de gasto, con $8 en ExtraBucks restantes. Los resultados varían por semana y por las ofertas que corras; el planificador muestra tu total exacto antes de salir de casa.",
+fq3_q:"¿Cuándo llegan las guías nuevas?", fq3_a:"Las semanas de anuncios de CVS y Walgreens empiezan el domingo, y la combinación de $5 de descuento en $25 de Dollar General es jugada de sábado. Los paquetes de suscripción (Mensual, Anual, De por Vida y el Paquete) reciben el planificador nuevo cuando abre la semana de cada tienda. El paquete Único cubre una sola semana.",
+fq4_q:"¿Dollar General funciona igual para todos?", fq4_a:"No — y la guía lo dice desde el principio. Los cupones digitales de Dollar General varían por cuenta, así que el planificador de DG te muestra la combinación completa y las cuentas, y tú confirmas que cada digital esté en tu propia cuenta myDG antes de comprar. Los ExtraBucks de CVS y las recompensas de Walgreens siguen las reglas publicadas de sus programas, así que esos giros son exactos.",
+fq5_q:"¿Puedo usarlo para revender, no solo para mi casa?", fq5_a:"Sí — para eso es el Evaluador de Liquidaciones. Pasa cualquier producto en liquidación por siete filtros (demanda, rotación, margen contra precios de reventa, ganancia por lote) en Marketplace local y eBay, y solo dice COMPRA cuando pasan los siete. Los planificadores de tiendas le dan un flujo constante de mercancía barata.",
+fq6_q:"¿Dónde pago?", fq6_a:"Los paquetes se venden en la tienda propia del Clearance Arbitrage Toolkit en Whop — una tienda creada solo para este producto, separada de cualquier otro negocio. Los listados suben ahí en el lanzamiento, con los precios finales de cada nivel en cada página de producto. Haz el quiz ahora para saber exactamente qué paquete agarrar cuando salga.",
+fq7_q:"¿Por qué Whop y no pagar aquí mismo?", fq7_a:"Para que aquí no haya nada que hackear. Esta página es una guía estática — nunca ve, procesa ni guarda los datos de tu tarjeta, y no hay ningún servidor de pagos ni base de datos de cuentas nuestra detrás que alguien pueda atacar o inflar en gastos. Whop maneja el pago, la seguridad y la entrega de tu acceso, y cobra una comisión por eso — un trato justo mientras el Toolkit crece, y un sistema menos que proteger.",
+foot_1:"<strong>Department Store Discounts</strong> — la tienda del Clearance Arbitrage Toolkit: guías semanales de ofertas y un evaluador de liquidaciones. CVS abre primero; Walgreens y Dollar General en construcción.",
+foot_2:"Sin afiliación con CVS Pharmacy, Walgreens ni Dollar General. Los programas de recompensas cambian sus condiciones y las ofertas rotan cada semana; cada guía se arma con las ofertas publicadas de esa semana. El stock y los precios de tu tienda pueden variar. Los cupones digitales de Dollar General varían por cuenta.",
+foot_contact:"Preguntas, o un reembolso: Transactionactionnetwork@gmail.com"
+},
+he: {
+anchor:"אתם כבר דואגים ומספקים. <strong>אנחנו רק דואגים שהחנות תפסיק לגבות מכם מס על זה.</strong>",
+h1a:"תוכנית ה-CVS של השבוע,", h1b:"כבר מוכנה עבורכם.",
+banner_sub:"מה לקנות, אילו קופונים לגזור, כמה תשלמו — הכל מחושב לפני שיוצאים מהבית. בלי חשבון במעבר. בלי קרדיטים של בינה מלאכותית. בלי להישאר בלי כסף באמצע קנייה בגלל מבצע שמעולם לא היה פעיל בחנות שלכם.",
+banner_foot:"Department Store Discounts · CVS ראשון · Dollar General ו-Walgreens בהמשך",
+optin_h:"ה-Sunday Drop החינמי", optin_p:"מייל אחד בכל יום ראשון. המבצע החינמי של השבוע והמספרים של השבוע, קודם בקבוצה ובתיבת הדואר שלכם. לא נדרש כרטיס.",
+optin_ph:"כתובת הדואר האלקטרוני שלכם", optin_btn:"שלחו לי את המבצע החינמי",
+optin_note:"הכפתור פותח את אפליקציית הדואר שלכם עם הבקשה מוכנה לשליחה. שום דבר לא נשמר בעמוד הזה.",
+sc_plan:"ראו את התוכנית של השבוע", sc_score:"בדקו מבצע",
+ch1_t:"השבוע", week_lede:"התוכנית היא דף נייר. הדפיסו אותו, סמנו את התיבות בעט, וקחו אותו לחנות.",
+sheet_title:"תוכנית CVS — שבוע 15–21 בנובמבר", sheet_sub:"Department Store Discounts · דוגמה מחושבת מהמתכנן",
+stamp_checked:"נבדק", stamp_date:"15–21 בנוב׳", sheet_source:"מחירים ו-ExtraBucks מהפרסום הרשמי של CVS.", source_label:"מקור", source_label2:"מקור", source_sheet:"מהפרסום הרשמי של CVS ותנאי הקופונים ל-15–21 בנובמבר.", source_week2:"מהפרסום הרשמי של CVS ותנאי הקופונים ל-22–28 בנובמבר.", source_free:"מהפרסום הרשמי של CVS ותנאי הקופונים של השבוע הזה.", vary_note:"המלאי והמחירים בחנות שלכם יכולים להיות שונים. אם סכום הקופה שלכם שונה מהתוכנית, שלחו את הקבלה. לוח התוצאות מדפיס את שני הסכומים, ושבוע שלא מתאים הוא חינמי.",
+step1:"גזרו את הקופונים הדיגיטליים של השבוע באפליקציית CVS לפני שיוצאים מהבית.",
+step2:"קחו את העסקה הראשונה קודם. התוכנית מסודרת כך שהפריט שהכי בטוח שיתאים בקופה הולך ראשון.",
+step3:"הריצו כל עסקה בסדר המוצג. ה-ExtraBucks שמרוויחים בעסקה אחת משלמים חלק מהבאה.",
+step4:"שלמו את הסכום שלמטה. אם הקופה אומרת משהו אחר, שמרו את הקבלה. הקבלה הזו היא הדרך שבה התוכנית מתוקנת.",
+step5:"שמרו את ה-ExtraBucks שנשארו. הם עוברים לתוכנית של השבוע הבא.",
+t_shelf:"סכום מדף", t_coupons:"קופונים ו-ExtraBucks, לפי סדר התוכנית", t_pay:"אתם משלמים", t_eb:"ExtraBucks שנשארו",
+t_status:"הסטטוס של כל מספר למעלה", t_status2:"הסטטוס של כל מספר למעלה",
+kitchen:"הראו את זה למי שמנהל אתכם את הכסף. המספרים הם הטיעון.",
+print_btn:"הדפיסו את הדף הזה",
+week2_k:"השבוע — 22–28 בנובמבר · תוכנית מלאה", week2_eb:"$8 ExtraBucks שנשארו",
+week2_cap:"מסכום מדף ועד תשלום בפועל של התוכנית המלאה, ועבר בדיקת 7 נקודות לפני שפורסם.",
+ch2_t:"המבצע החינמי", free_lede:"מבצע אחד שלם, ניתן בשלמותו, בכל שבוע. המבצע הזה חינמי בין אם תקנו כאן משהו אי פעם ובין אם לא.",
+free_title:"Colgate Optic White Stain Fighter", free_week:"המבצע החינמי של השבוע", stamp_checked2:"נבדק",
+free_s1:"קנו 2 ב-$4.00 כל אחד. סכום מדף $8.00.",
+free_s2:"קבלו $5 ExtraBucks בחזרה בקניית 2.",
+free_s3:"בדקו באפליקציית CVS אם יש קופון דיגיטלי של Colgate בחשבון שלכם לפני הקנייה. הדיגיטליים משתנים לפי חשבון, וכל דיגיטלי שיש לכם מוריד את מה שתשלמו.",
+free_net:"עלות נטו אחרי ExtraBucks",
+free_note:"מהפרסום הרשמי של CVS ותנאי הקופונים של השבוע הזה. נבדק שורה אחר שורה לפני הפרסום.",
+free_link:"המבצע הזה חינמי ב-Department Store Discounts.",
+ch3_t:"מה בפנים", inside_lede:"שישה חלקים. עבודה אחת: אתם נכנסים, מריצים את התוכנית, משלמים פחות.",
+t1n:"תוכנית CVS שבועית", t1d:"כל מבצעי השבוע משולבים לנסיעה אחת, לפי הסדר.",
+t2n:"בדיקת קבלה", t2d:"שלחו כל מבצע. קבלו את התשלום האמיתי, בחינם.",
+t3n:"בדיקת 7 נקודות", t3d:"כל מבצע עובר שבעה שערי חשבון לפני שהוא נכנס לתוכנית.",
+t4n:"המבצע החינמי של השבוע", t4d:"מבצע אחד שלם ניתן בכל שבוע, בלי הרשמה.",
+t5n:"רשימת הדילוג", t5d:"המבצעים שכולם פרסמו ושלא כדאי לקנות, ולמה.",
+t6n:"לוח התוצאות", t6d:"התוכנית מול סכומי קופה בפועל, מתפרסם כל שבוע. כולל פספוסים.",
+ch4_t:"ההוכחה",
+l1_tag:"שכבה אחת · הוכחת קונספט", l1_h:"הנתונים",
+l1_p:"הדוגמה המחושבת למעלה חושבה על ידי מתכנן ה-CVS מהפרסום הרשמי של CVS ל-15–21 בנובמבר: $151.34 של מוצרים ב-$43.46 תשלום, עם $8.00 ExtraBucks שנשארו. מהפרסום הרשמי של CVS ותנאי הקופונים ל-15–21 בנובמבר.",
+l2_tag:"שכבה שתיים · האסטרטגיה בשטח", l2_h:"יוצרים מריצים אותה, עם קרדיט",
+l2_p:"האסטרטגיה הזו ציבורית. יוצרים בכל הרשתות מריצים אותה, והריצות שלהם מתפרסמות כאן עם קרדיט ועם בדיקת החשבון שלנו מעליהן. יוצר שמוצג כאן אינו חבר בקהילה הזו. אנשים משתמשים באסטרטגיה — זה כל מה שהקבלות שלהם מוכיחות, וזה מספיק.",
+l2_ex:"דוגמה אחת שנבדקה: קניית Walgreens שפורסמה ברשת טענה לכ-$11 נטו על כ-$60 של מוצרים. בבדיקה שורה אחר שורה, חשבון הקופה מציב אותה קרוב יותר ל-$27 תשלום. הטעות הייתה Register Rewards שנספרו כשנצברו ושוב כשבוזבזו.",
+l3_tag:"שכבה שלוש · הוכחת קהילה", l3_h:"ספקיות מייסדות",
+l3_p:"הספקיות הראשונות מקבלות את התוכנית הראשונה בחינם. בתמורה, כל אחת שולחת תמונה אחת: קבלה מהקופה ליד התוכנית. הקבלות האלה מתפרסמות כאן, מהריצה הראשונה, והן הדרך שבה כל הבדל בין התוכנית לבין סכום בקופה מוצג ומקבל מענה.",
+sb_h:"לוח התוצאות", sb_sub:"התוכנית, סכום קופה, ומה שינינו. מתפרסם כל שבוע, כולל פספוסים.",
+sb_c1:"התוכנית — מהפרסום הרשמי של CVS", sb_c2:"סכום קופה", sb_c3:"מה שינינו",
+sb_r1a:"שבוע 15–21 בנובמבר: $43.46 תשלום על $151.34 של מוצרים, $8.00 ExtraBucks שנשארו. מהפרסום הרשמי של CVS ותנאי הקופונים ל-15–21 בנובמבר.",
+sb_r1b:"עדיין אין סכום קופה. העמודה הזו מתמלאת כשהספקית הראשונה תריץ תוכנית ותשלח את הקבלה.",
+sb_r1c:"עדיין כלום. כשמספר יפספס, התיקון ייכתב כאן בשבוע שבו זה קורה, והתוכנית של אותו שבוע תהיה חינמית לכל מי שקנה אותה.",
+founder_line:"אני בניתי את המפה. אתם הולכים בדרך. אני מפרסם כל פספוס.",
+founder_p1:"זה נבנה ליד שולחן, על ידי אדם שלא היה יכול להרשות לעצמו להריץ את המבצעים בעצמו. אין קבלות שלו בעמוד הזה, ולא יהיו. ההוכחה כאן היא הנתונים, היוצרים שמריצים את האסטרטגיה בגלוי, והספקיות שהקבלות שלהן ימלאו את לוח התוצאות.",
+founder_p2:"האסטרטגיה הזו אינה שלנו ולא נעמיד פנים שהיא כן. הרבה יוצרים מריצים אותה בחינם, ונפנה אתכם אליהם בשמחה. מה שנמכר כאן הוא התוכנית: מאורגנת, בדוקה, ומוכנה עבורכם.",
+stamp_label:"כל תוכנית נושאת תאריך וחתימה:",
+ch5_t:"בדקו מבצע", scorer_lede:"בדקו מבצע לפני שקונים אותו.",
+scorer_sub:"טעימה מבדיקת 7 הנקודות שכל מבצע בתוכנית עובר. הקלידו כל מבצע — החשבון רץ על המספרים שלכם, כאן.",
+sc_shelf:"מחיר מדף", sc_coupon:"חיסכון בקופונים", sc_pay:"מה תשלמו בקופה", sc_eb:"ExtraBucks שתרוויחו בחזרה",
+sc_oop:"תשלום נטו בפועל", sc_pct:"ממחיר המדף", sc_save:"נשאר לכם",
+sc_verdict_under:"מתחת לחצי ממחיר המדף — זה הרף שמבצע צריך לעבור כדי להיכנס לתוכנית השבועית.",
+ch6_t:"עשו זאת בעצמכם",
+diy_lede:"את כל זה אפשר לעשות לבד. אנשים עושים. הנה מה שזה עולה.",
+diy_1:"שעות בכל שבוע. הפרסום, מאגרי הקופונים, פוסטים של שילובים, הבדלים אזוריים — נקרא, מושווה ומסודר ביד, בכל יום ראשון, לפני שהמבצעים הטובים אוזלים מהמלאי.",
+diy_2:"הכלים שלכם. לבקש מבינה מלאכותית לעשות את החשבון עולה בקרדיטים שלכם, והתשובה טובה רק כמו מה שהוזן לה. המספרים של משפיענים נכונים לעיתים קרובות לאזור שלהם ושגויים לשלכם.",
+diy_3:"הקופה היא המקום שבו טעויות נגבות. תוכנית ששוגה בכמה דולרים היא תוכנית שנגמר לה הכסף באמצע הקנייה, עם עגלה מלאה ותור מאחוריכם.",
+diy_4:"יש דרך אחרת שאנשים משלמים על זה. שירות מתחרה גובה $75 בחודש ונותן לכם רמזים לרדוף אחריהם — הציד עדיין שלכם. כאן, התוכנית מגיעה גמורה. אתם נכנסים ועוקבים אחריה.",
+ch7_t:"חבילות", pkg_lede:"מערכת חנות אחת בכל מוצר. CVS עולה ראשון. Walgreens ו-Dollar General מצטרפות דרך החבילה כשהן יושקו.",
+start_here:"התחילו כאן", p1n:"כרטיס שבוע חד-פעמי של CVS", p1b:"שבוע אחד", p1d:"הריצו קודם את התוכנית של השבוע הזה. מדריך של חנות אחת לשבוע מלא אחד. נסו את המערכת מקצה לקצה בריצה אמיתית אחת.",
+price_note:"$15, תשלום אחד", price_note2:"$29 לחודש", price_note3:"$199 לשנה", price_note4:"$399, תשלום אחד", price_note5:"רשימת המתנה. עדיין לא למכירה.",
+join:"הצטרפות", join2:"הצטרפות", join3:"הצטרפות", join4:"הצטרפות",
+p2n:"CVS חודשי", p2b:"לחודש", p2d:"חנות אחת, מתרעננת כל שבוע. למי שחוסך באופן קבוע ורוצה גמישות מחודש לחודש.",
+p3n:"CVS שנתי", p3b:"לשנה", p3d:"חנות אחת לשנה מלאה של מדריכים שבועיים — בלי מנוי חודשי להחזיק או לחשוב עליו.",
+p4n:"CVS לכל החיים", p4b:"תשלום אחד", p4d:"תשלום אחד והמדריכים ממשיכים להגיע. למי שמריץ באופן קבוע וגמר לשלם על גישה.",
+waitlist:"רשימת המתנה", p5n:"חבילת כל החנויות", p5b:"שנתי או לכל החיים", p5d:"כל מערכות החנויות בתוכנית אחת. Walgreens ו-Dollar General בבנייה ויצטרפו לחבילה כשיושקו.",
+join_wait:"הצטרפו לרשימת ההמתנה",
+guar_h:"האחריות", guar_p:"אם החשבון המפורסם של שבוע מסוים יפספס בקופה, התוכנית של אותו שבוע תהיה חינמית לכל מי שקנה אותה. אוטומטית, לפני שמישהו מבקש. לא מגישים תביעה. לא כותבים לתמיכה. הפספוס מתפרסם בלוח התוצאות, התיקון נכתב לידו, והשבוע הזה לא עולה לכם כלום.",
+guar_contact:"שאלות, או החזר כספי: Transactionactionnetwork@gmail.com",
+quiz_label:"בחרו את התוכנית שלכם", quiz_title:"לא בטוחים איזו חבילה? ענו על חמש שאלות.",
+q1_count:"שאלה 1 מתוך 5", q1_q:"באילו חנויות אתם באמת קונים?", q1_hint:"בחרו כל חנות שתריצו בה מבצעים. כל חנות היא מערכת משלה — בחרו יותר מאחת והחבילה בדרך כלל מנצחת.",
+q1_o1b:"CVS Pharmacy", q1_o1s:"מערכת גלגול ExtraBucks", q1_o2b:"Walgreens — בקרוב", q1_o2s:"Walgreens Cash + Register Rewards · בבנייה", q1_o3b:"Dollar General — בקרוב", q1_o3s:"שילוב דיגיטלי של שבת · בבנייה", q1_o4b:"עדיין לא בטוח", q1_o4s:"התחילו עם חנות אחת — CVS היא המערכת העמוקה ביותר",
+q2_count:"שאלה 2 מתוך 5", q2_q:"למה הכסף?", q2_hint:"זה מחליט אם הבודק או מתכנני החנויות חשובים לכם יותר.",
+q2_o1b:"לקצץ בהוצאות הבית", q2_o1s:"חומרי ניקוי, משחת שיניים, נייר — למלא את הבית בפחות", q2_o2b:"למכור חיסולים ברווח", q2_o2s:"לקנות בזול, למכור, לשמור את ההפרש", q2_o3b:"שניהם", q2_o3s:"משתמש במה שצריך, מוכר את השאר",
+q3_count:"שאלה 3 מתוך 5", q3_q:"באיזו תדירות תריצו מבצעים?", q3_hint:"המבצעים מתאפסים כל שבוע. היו כנים — זה הגורם הגדול ביותר לאיזו רמה משלמת את עצמה.",
+q3_o1b:"רק רוצה לנסות פעם אחת", q3_o1s:"שבוע אחד, ריצה אחת, לראות אם זה עובד לי", q3_o2b:"כמה פעמים בחודש", q3_o2s:"כששבוע טוב מתאים למה שאני צריך", q3_o3b:"כל שבוע", q3_o3s:"זו שגרה — או הכנסה צדדית",
+q4_count:"שאלה 4 מתוך 5", q4_q:"איך תרצו לשלם על הגישה?", q4_hint:"אותם מדריכים בכל מקרה — זה על איך מחזיקים את המנוי.",
+q4_o1b:"העלות ההתחלתית הנמוכה ביותר", q4_o1s:"להתחיל בקטן, גם אם זה עולה יותר לאורך זמן", q4_o2b:"הערך הטוב ביותר לטווח ארוך", q4_o2s:"לשלם פעם בשנה ולהפסיק לחשוב על זה", q4_o3b:"לא לשלם שוב לעולם", q4_o3s:"תשלום אחד, שלי לתמיד",
+q5_count:"שאלה 5 מתוך 5", q5_q:"מאיפה אתם מתחילים?", q5_hint:"אחרונה. זה קובע כמה ליווי צעד-אחר-צעד המדריך שלכם כולל.",
+q5_o1b:"מתחיל לגמרי", q5_o1s:"מעולם לא שילבתי קופונים או גלגלתי תגמולים", q5_o2b:"השתמשתי בקופונים בעבר", q5_o2s:"אני יודע את הבסיס — אני רוצה את החשבון מוכן", q5_o3b:"אני כבר מוכר מחדש", q5_o3s:"אני רוצה החלטות קנה / אל תקנה מהירות יותר וזרם מבצעים שבועי",
+cont:"המשך", cont2:"המשך", cont3:"המשך", cont4:"המשך", back:"חזרה", back2:"חזרה", back3:"חזרה", back4:"חזרה", show_pkg:"הראו לי את החבילה",
+res_badge:"החבילה המומלצת לכם", res_why:"למה זו", res_inc:"מה בפנים", res_retake:"עשו את החידון מחדש", res_compare:"השוו את כל החבילות",
+res_note:"התשלום ייפתח בהשקה בחנות ה-Whop הייעודית של ה-Toolkit — חנות משלה, שהוקמה רק למוצר הזה.",
+ch8_t:"הפרטים, בטקסט פשוט",
+d_h1:"מה זה", d_p1:"Department Store Discounts מפרסמת תוכנית CVS שבועית: הפריטים לקנות, הקופונים הדיגיטליים לגזור, הסדר להריץ בו את העסקאות, והתשלום המדויק שהתוכנית מפיקה. התוכנית מורכבת מהחומר המפורסם של החנות עצמה — הפרסום השבועי של CVS, הקופונים הדיגיטליים המוצעים באפליקציית CVS, והכללים המפורסמים של תוכנית ה-ExtraBucks. שום דבר בתוכנית אינו הערכה של אדם שמנחש, ושום דבר לא נכתב על ידי בינה מלאכותית. תוכנית דטרמיניסטית קוראת את המחירים הרשמיים של השבוע ואת ערכי הקופונים, מחילה את הקופונים בסדר שגורם לגלגול ה-ExtraBucks לעבוד, ומחברת את התוצאה. קוד מחשב. אנשים בודקים.",
+d_h2:"הבדיקה", d_p2:"לפני שמבצע נכנס לתוכנית, הוא עובר בדיקת 7 נקודות: הערך הצפוי של העסקה, כמה מהר הפריט זז, האם שילוב הקופונים אמיתי ועדכני, האם גלגול ה-ExtraBucks נסגר, מהי העלות הנקייה מול מחיר המדף, האם המספרים מגיעים מהפרסום הרשמי של השבוע הנוכחי, והאם העסקה הראשונה ברצף היא זו שהכי בטוח שתתאים בקופה. מבצע שנכשל בנקודה כלשהי לא נכנס לתוכנית. הוא עובר לרשימת הדילוג, עם הסיבה מצוינת.",
+d_h3:"מאיפה המספרים מגיעים", d_p3:"המספרים בעמוד הזה מחושבים בדיוק מהפרסום הרשמי של CVS ומתנאי הקופונים המפורסמים של כל שבוע. הם אינם הערכות ואינם תחזיות. המחירים, ערכי הקופונים וסכומי ה-ExtraBucks נלקחים ישירות ממה ש-CVS פרסמה, והתוכנית מחברת אותם לפי הסדר. מה שיכול להיות שונה הוא החנות שלכם: המלאי משתנה לפי מיקום, וחלק מהחנויות מתמחרות פריטים אחרת. כשסכום בקופה שונה מהתוכנית, לוח התוצאות מדפיס את שני הסכומים, מה ששינינו נכתב לידם, ואותו שבוע חינמי לכל מי שקנה אותו. כך ניתן מענה לכל הבדל.",
+d_h4:"הדוגמה המחושבת, עד הסנט", d_p4:"שבוע 15–21 בנובמבר, פלט המתכנן. סכום מדף: $151.34. קופונים ו-ExtraBucks לפי סדר התוכנית: $107.88. תשלום: $43.46. ExtraBucks שנשארו לשבוע הבא: $8.00. החשבון הוא $151.34 פחות $107.88 שווה $43.46. ה-$8.00 ב-ExtraBucks אינם מופחתים מה-$43.46; הם ערך שעובר קדימה, והתוכנית של השבוע הבא מוציאה אותם. מקור: מהפרסום הרשמי של CVS ותנאי הקופונים ל-15–21 בנובמבר.",
+d_p5:"שבוע 22–28 בנובמבר, תוכנית מלאה. סכום מדף: $96.92. תשלום: $63.92. הפרש: $33.00. ExtraBucks שנשארו: $8.00. מהפרסום הרשמי של CVS ותנאי הקופונים ל-22–28 בנובמבר, ועבר את אותה בדיקת 7 נקודות.",
+d_p6:"המבצע החינמי. Colgate Optic White Stain Fighter,‏ 2 ב-$4.00 כל אחד: $8.00. ExtraBucks שהוחזרו על קניית 2: $5.00. עלות נטו: $8.00 פחות $5.00 שווה $3.00, לפני כל קופון דיגיטלי בחשבון של הקונה עצמה. קופונים דיגיטליים משתנים לפי חשבון; קונה עם דיגיטלי של Colgate בחשבונה משלמת פחות. מהפרסום הרשמי של CVS ותנאי הקופונים של השבוע הזה.",
+d_h5:"מה שעדיין לא אומת", d_p7:"שלושה דברים, נאמרים בפשטות. ראשית, עדיין לא קיימת קבלה מקופה לאף תוכנית שפורסמה כאן; עמודת הקופה בלוח התוצאות ריקה כי הריצה הראשונה עדיין לא קרתה. שנית, המלאי משתנה לפי מיקום, ותוכנית לא יכולה להבטיח שלחנות מסוימת יש פריט מסוים ביום מסוים; התוכנית מציגה את החשבון לכל מבצע כדי שאפשר יהיה להחליף בפריט שקול. שלישית, החנויות משנות את תנאי התוכניות שלהן ואת ההצעות השבועיות בלי להודיע לנו; כל תוכנית נבנית מהחומר המפורסם של אותו שבוע ואינה מועברת לשבוע מאוחר יותר.",
+d_h6:"האחריות, במונחים פשוטים", d_p8:"אם החשבון המפורסם של שבוע מסוים יפספס בקופה, התוכנית של אותו שבוע תהיה חינמית לכל מי שקנה אותה, אוטומטית, לפני שמישהו מבקש. אין טופס תביעה. הפספוס, סכום הקופה והתיקון מתפרסמים בלוח התוצאות בעמוד הזה.",
+d_h7:"מי עומד מאחורי זה", d_p9:"שום פנים ושום שם לא משמשים כאן כמותג, בהחלטה. האחריות היא חותמת: כל תוכנית נושאת תאריך וחתומה נבדק, A. עמדתו של האדם שבנה את זה נאמרת, לא מתוודה: אני בניתי את המפה. אתם הולכים בדרך. אני מפרסם כל פספוס. המכירות מטופלות על ידי החנות בשם Department Store Discounts ב-Whop, חנות שהוקמה רק למוצר הזה. עמוד זה אינו קשור ל-CVS Pharmacy, ל-Walgreens או ל-Dollar General.",
+ch9_t:"שאלות",
+mq1_q:"במה זה שונה מעמודי מבצעים חינמיים?", mq1_a:"עמודים חינמיים מפרסמים מבצעים גולמיים. כאן, כל מבצע עובר בדיקת חשבון של 7 נקודות — ערך צפוי, מכירות, שילוב קופונים, גלגול ExtraBucks — ומגיע כתוכנית אחת מסודרת, לא כפיד.",
+mq2_q:"באיזו תדירות מתפרסמות תוכניות חדשות?", mq2_a:"תוכנית CVS מלאה אחת בכל שבוע, ועוד המבצע החינמי של השבוע קודם בקבוצה.",
+mq3_q:"האם זה שווה את המחיר?", mq3_a:"כל תוכנית מפרסמת את חשבון הקבלה המלא לפני שאתם קונים את השבוע: סכום מדף, קופונים, ExtraBucks, תשלום. שפטו את השבוע לפי המספרים שלו.",
+mq4_q:"אפשר לבטל בכל זמן?", mq4_a:"אפשר לבטל בכל זמן.",
+mq5_q:"האם זה מכסה את החנות שלי?", mq5_a:"התוכניות בנויות על מבצעי CVS השבועיים הארציים וקופונים דיגיטליים. המלאי בחנות שלכם משתנה, והתוכנית מציגה את החשבון של כל מבצע כדי שתוכלו להחליף בשקולים.",
+faq2_title:"עוד שאלות",
+fq1_q:"אני צריך לחפש קופונים בעצמי?", fq1_a:"לא. כל מדריך שבועי מפרט את הקופונים הדיגיטליים המדויקים לגזור באפליקציית החנות לפני שאתם הולכים, את הפריטים והכמויות לקנות, ואת סדר העסקאות. אתם עוקבים אחרי ההוראות — האיסוף והחשבון כבר נעשו.",
+fq2_q:"כמה באמת אפשר לחסוך?", fq2_a:"המדריכים בנויים סביב סלים שבהם הוצאה של $50–$100 נוחתת ב-50–80%+ הנחה. הדוגמה המחושבת בעמוד הזה — שחושבה על ידי מתכנן ה-CVS עצמו — הופכת $151.34 של ערך קמעונאי ל-$43.46 תשלום, עם $8 ExtraBucks שנשארו. התוצאות משתנות לפי שבוע ולפי המבצעים שתריצו; המתכנן מציג את הסכום המדויק שלכם לפני שאתם יוצאים מהבית.",
+fq3_q:"מתי מגיעים מדריכים חדשים?", fq3_a:"שבועות הפרסום של CVS ו-Walgreens מתחילים ביום ראשון, ושילוב ה-$5 הנחה על $25 של Dollar General הוא מהלך של שבת. חבילות מנוי (חודשי, שנתי, לכל החיים והחבילה) מקבלות את המתכנן החדש כששבוע של כל חנות נפתח. החבילה החד-פעמית מכסה שבוע אחד בלבד.",
+fq4_q:"האם Dollar General עובד אותו דבר לכולם?", fq4_a:"לא — והמדריך אומר זאת מראש. הקופונים הדיגיטליים של Dollar General משתנים לפי חשבון, אז מתכנן ה-DG מציג לכם את השילוב המלא ואת החשבון, ואתם מאשרים שכל דיגיטלי נמצא בחשבון ה-myDG שלכם לפני הקנייה. ה-ExtraBucks של CVS ותגמולי Walgreens פועלים לפי כללי התוכנית המפורסמים, אז הגלגולים האלה מדויקים.",
+fq5_q:"אפשר להשתמש בזה למכירה מחדש, לא רק לבית?", fq5_a:"כן — בשביל זה בודק החיסולים. הוא מריץ כל פריט חיסול דרך שבעה שערים (ביקוש, מכירות, מרווח מול מחירי מכירה מחדש, רווח ללוט) גם ב-Marketplace המקומי וגם ב-eBay, וקורא קנה רק כשכל השבעה עוברים. מתכנני החנויות מזינים אותו בזרם קבוע של מלאי זול.",
+fq6_q:"איפה משלמים?", fq6_a:"החבילות נמכרות דרך חנות ה-Whop הייעודית של Clearance Arbitrage Toolkit — חנות שהוקמה רק למוצר הזה, נפרדת מכל עסק אחר. הרישומים יעלו שם בהשקה, עם מחירי הרמות הסופיים בכל עמוד מוצר. עשו את החידון עכשיו כדי לדעת בדיוק איזו חבילה לתפוס כשתצא.",
+fq7_q:"למה Whop ולא לשלם כאן?", fq7_a:"כדי שלא יהיה כאן מה לפרוץ. העמוד הזה הוא מדריך סטטי — הוא לעולם לא רואה, מעבד או שומר את פרטי הכרטיס שלכם, ואין מאחוריו שרת תשלומים או מסד נתוני חשבונות שלנו שמישהו יכול לפרוץ או לנפח בחיובים. Whop מטפל בתשלום, באבטחת התשלום ובמסירת הגישה שלכם, וגובה על כך עמלה — עסקה הוגנת בזמן שה-Toolkit גדל, ומערכת אחת פחות לאבטח.",
+foot_1:"<strong>Department Store Discounts</strong> — החנות של Clearance Arbitrage Toolkit: מדריכי מבצעים שבועיים ובודק חיסולים. CVS עולה ראשון; Walgreens ו-Dollar General בבנייה.",
+foot_2:"ללא שיוך ל-CVS Pharmacy, ל-Walgreens או ל-Dollar General. תוכניות התגמולים משנות את התנאים שלהן והמבצעים מתחלפים כל שבוע; כל מדריך שבועי נבנה מהמבצעים המפורסמים של אותו שבוע. המלאי והמחירים בחנות שלכם יכולים להיות שונים. הקופונים הדיגיטליים של Dollar General משתנים לפי חשבון.",
+foot_contact:"שאלות, או החזר כספי: Transactionactionnetwork@gmail.com"
+}
+};
+
+var RES = {
+en:{verdict_over:"Over half of shelf — the weekly plan skips deals like this.",pick_first:"Pick an answer first — then continue.",tier_once:"One-Time",tier_monthly:"Monthly",tier_annual:"Annual",tier_lifetime:"Lifetime",term_once:"One-time purchase · current week only",term_never:"One payment · yours forever",term_value:"Billed once a year · set-and-forget",term_monthly:"Billed monthly · cancel anytime",term_suffix:" · pricing posts on the Toolkit's own Whop product page at launch",name_bundle:"Multi-Store Bundle — {tier}",name_single:"{store} Playbook — {tier}",why_multi:"You run deals at {n} stores ({stores}), so separate playbooks would cost more than the bundle — and each store stacks on its own rules.",why_single:"You picked {store}, so you only pay for the one system you'll actually use.",why_save:"Your goal is cutting household bills, so the weekly planner — not deal-hunting — does the heavy lifting.",why_resell:"You're reselling, so the Clearance Scorer's seven-gate BUY / NO BUY call is built into your package.",why_both:"You're doing both — the planner stocks your house cheap, and the Scorer vets what's worth flipping.",why_once:"You want to try one run first, so a one-week pass beats any subscription.",why_few:"A few runs a month is enough for the weekly updates to pay for the tier.",why_weekly:"Running deals weekly, an always-current planner matters more than a one-off download.",why_never:"You said you never want to pay again — Lifetime is the only tier that ends the payments for good.",why_value:"You wanted the best long-term value without a monthly subscription hanging over you.",why_new:"You're starting fresh, so your playbook includes the full step-by-step register sequence.",why_reseller:"You already resell — the playbooks skip the basics and go straight to the math.",why_pending:"Availability note: the {stores} system{s} still in build — CVS is live now, and {join} your package as {launch}.",pending_s:" is",pending_p:"s are",join_one:"that system joins",join_many:"those systems join",launch_one:"it launches",launch_many:"they launch",inc_cvs:"CVS ExtraBucks Roll planner — weekly deals, transaction order, running ExtraBucks balance",inc_wal:"Walgreens planner (at launch) — Walgreens Cash + Register Rewards tracked separately",inc_dg:"Dollar General Saturday Stack builder (at launch) — clears the $25 threshold, digitals stacked in order",inc_scorer:"Clearance Scorer — seven-gate BUY / NO BUY on any clearance item, local + eBay",inc_fresh_life:"Fresh planner every week for the life of your plan — forever",inc_fresh:"Fresh planner every week for the life of your {tier} plan",inc_current:"The current week's planner, ready to run today",inc_future:"Every future store system added to your bundle at no extra cost",and:" and "},
+es:{verdict_over:"Más de la mitad del precio en estante — el plan semanal salta ofertas como esta.",pick_first:"Elige una respuesta primero — luego continúa.",tier_once:"Único",tier_monthly:"Mensual",tier_annual:"Anual",tier_lifetime:"De por Vida",term_once:"Compra única · solo la semana actual",term_never:"Un pago · tuyo para siempre",term_value:"Se cobra una vez al año · y te olvidas",term_monthly:"Se cobra cada mes · cancela cuando quieras",term_suffix:" · los precios se publican en la página del producto en Whop del Toolkit en el lanzamiento",name_bundle:"Paquete Multi-Tienda — {tier}",name_single:"Guía de {store} — {tier}",why_multi:"Corres ofertas en {n} tiendas ({stores}), así que las guías por separado costarían más que el paquete — y cada tienda se combina con sus propias reglas.",why_single:"Elegiste {store}, así que solo pagas por el sistema que sí vas a usar.",why_save:"Tu meta es bajar los gastos de la casa, así que el planificador semanal — no la caza de ofertas — hace el trabajo pesado.",why_resell:"Revendes, así que la decisión COMPRA / NO COMPRA de siete filtros del Evaluador viene incluida en tu paquete.",why_both:"Haces las dos cosas — el planificador llena tu casa barato, y el Evaluador revisa qué vale la pena revender.",why_once:"Quieres probar una compra primero, así que un pase de una semana gana contra cualquier suscripción.",why_few:"Algunas compras al mes bastan para que las actualizaciones semanales paguen el nivel.",why_weekly:"Corriendo ofertas cada semana, un planificador siempre actualizado importa más que una descarga única.",why_never:"Dijiste que no quieres pagar nunca más — De por Vida es el único nivel que termina los pagos para siempre.",why_value:"Querías el mejor valor a largo plazo sin una suscripción mensual encima.",why_new:"Empiezas de cero, así que tu guía incluye la secuencia completa paso a paso en caja.",why_reseller:"Ya revendes — las guías saltan lo básico y van directo a las cuentas.",why_pending:"Nota de disponibilidad: el sistema de {stores} {s} en construcción — CVS ya está activo, y {join} a tu paquete cuando {launch}.",pending_s:"sigue",pending_p:"siguen",join_one:"ese sistema se suma",join_many:"esos sistemas se suman",launch_one:"lance",launch_many:"lancen",inc_cvs:"Planificador de giro ExtraBucks de CVS — ofertas semanales, orden de transacciones, saldo de ExtraBucks",inc_wal:"Planificador de Walgreens (en el lanzamiento) — Walgreens Cash + Register Rewards por separado",inc_dg:"Constructor de combinación de sábado de Dollar General (en el lanzamiento) — supera el umbral de $25, digitales en orden",inc_scorer:"Evaluador de Liquidaciones — COMPRA / NO COMPRA de siete filtros en cualquier liquidación, local + eBay",inc_fresh_life:"Planificador nuevo cada semana por la vida de tu plan — para siempre",inc_fresh:"Planificador nuevo cada semana por la vida de tu plan {tier}",inc_current:"El planificador de la semana actual, listo para correr hoy",inc_future:"Cada sistema de tienda futuro se suma a tu paquete sin costo extra",and:" y "},
+he:{verdict_over:"מעל חצי ממחיר המדף — התוכנית השבועית מדלגת על מבצעים כאלה.",pick_first:"בחרו תשובה קודם — ואז המשיכו.",tier_once:"חד-פעמי",tier_monthly:"חודשי",tier_annual:"שנתי",tier_lifetime:"לכל החיים",term_once:"רכישה חד-פעמית · השבוע הנוכחי בלבד",term_never:"תשלום אחד · שלכם לתמיד",term_value:"חיוב פעם בשנה · ושוכחים מזה",term_monthly:"חיוב חודשי · ביטול בכל זמן",term_suffix:" · המחירים יתפרסמו בעמוד המוצר של ה-Toolkit ב-Whop בהשקה",name_bundle:"חבילת כל החנויות — {tier}",name_single:"מדריך {store} — {tier}",why_multi:"אתם מריצים מבצעים ב-{n} חנויות ({stores}), אז מדריכים נפרדים היו עולים יותר מהחבילה — וכל חנות משתלבת לפי הכללים שלה.",why_single:"בחרתם ב-{store}, אז אתם משלמים רק על המערכת שבאמת תשתמשו בה.",why_save:"המטרה שלכם היא לקצץ בהוצאות הבית, אז המתכנן השבועי — לא ציד מבצעים — עושה את העבודה הקשה.",why_resell:"אתם מוכרים מחדש, אז החלטת הקנה / אל תקנה בשבעה שערים של בודק החיסולים בנויה בחבילה שלכם.",why_both:"אתם עושים את שניהם — המתכנן ממלא את הבית בזול, והבודק מסנן מה שווה למכור.",why_once:"רציתם לנסות ריצה אחת קודם, אז כרטיס של שבוע אחד מנצח כל מנוי.",why_few:"כמה ריצות בחודש מספיקות כדי שהעדכונים השבועיים ישלמו את הרמה.",why_weekly:"כשמריצים מבצעים כל שבוע, מתכנן שתמיד מעודכן חשוב יותר מהורדה חד-פעמית.",why_never:"אמרתם שלעולם לא תרצו לשלם שוב — לכל החיים היא הרמה היחידה שמסיימת את התשלומים לתמיד.",why_value:"רציתם את הערך הטוב ביותר לטווח ארוך בלי מנוי חודשי שתלוי מעליכם.",why_new:"אתם מתחילים מאפס, אז המדריך שלכם כולל את רצף הקופה המלא צעד אחר צעד.",why_reseller:"אתם כבר מוכרים מחדש — המדריכים מדלגים על הבסיס והולכים ישר למתמטיקה.",why_pending:"הערת זמינות: מערכת {stores} עדיין בבנייה — CVS פעיל עכשיו, ו{join} לחבילה שלכם כש{launch}.",pending_s:"",pending_p:"",join_one:"המערכת הזו תצטרף",join_many:"המערכות האלה יצטרפו",launch_one:"היא תושק",launch_many:"הן יושקו",inc_cvs:"מתכנן גלגול ExtraBucks של CVS — מבצעים שבועיים, סדר עסקאות, יתרת ExtraBucks שוטפת",inc_wal:"מתכנן Walgreens (בהשקה) — Walgreens Cash + Register Rewards במעקב נפרד",inc_dg:"בונה שילוב שבת של Dollar General (בהשקה) — עובר את סף ה-$25, דיגיטליים לפי הסדר",inc_scorer:"בודק חיסולים — קנה / אל תקנה בשבעה שערים על כל פריט חיסול, מקומי + eBay",inc_fresh_life:"מתכנן חדש כל שבוע לכל חיי התוכנית שלכם — לתמיד",inc_fresh:"מתכנן חדש כל שבוע לכל חיי תוכנית ה{tier} שלכם",inc_current:"המתכנן של השבוע הנוכחי, מוכן להרצה היום",inc_future:"כל מערכת חנויות עתידית תצטרף לחבילה שלכם ללא עלות נוספת",and:" ו"}
+};
+
+var LANG='en';
+var EN_CACHE={};
+document.querySelectorAll('[data-i18n]').forEach(function(el){ EN_CACHE[el.getAttribute('data-i18n')]=el.innerHTML; });
+var EN_PH={};
+document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ EN_PH[el.getAttribute('data-i18n-ph')]=el.getAttribute('placeholder'); });
+
+function dict(){ return T[LANG]||{}; }
+function res(){ return RES[LANG]||RES.en; }
+function setLang(lang, save){
+  LANG = (lang==='es'||lang==='he') ? lang : 'en';
+  document.documentElement.lang = LANG==='he' ? 'he' : LANG;
+  document.documentElement.dir = LANG==='he' ? 'rtl' : 'ltr';
+  var d = dict();
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(LANG==='en'){ if(EN_CACHE[k]!==undefined) el.innerHTML=EN_CACHE[k]; }
+    else if(d[k]!==undefined){ el.innerHTML=d[k]; }
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+    var k=el.getAttribute('data-i18n-ph');
+    if(LANG==='en'){ el.setAttribute('placeholder', EN_PH[k]||''); }
+    else if(d[k]!==undefined){ el.setAttribute('placeholder', d[k]); }
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn')===LANG ? 'true':'false');
+  });
+  if(save){ try{ localStorage.setItem('dsd-lang', LANG); }catch(e){} }
+  if(window.refreshPrintArea) refreshPrintArea();
+  runScorer();
+  if(window.__rerenderResult) window.__rerenderResult();
+}
+document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+  b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang-btn'), true); });
+});
+
+/* ================= CHAPTERS ================= */
+var chapters = Array.prototype.slice.call(document.querySelectorAll('[data-chapter]'));
+function openChapter(ch, scroll){
+  chapters.forEach(function(c){
+    var on = c===ch;
+    c.classList.toggle('open', on);
+    c.querySelector('.ch-head').setAttribute('aria-expanded', on?'true':'false');
+  });
+  try{ localStorage.setItem('v6-chapter', ch.id); }catch(e){}
+  if(scroll){ setTimeout(function(){ ch.scrollIntoView({block:'start'}); }, 60); }
+}
+function closeChapter(c){
+  c.classList.remove('open');
+  c.querySelector('.ch-head').setAttribute('aria-expanded','false');
+  try{ localStorage.removeItem('v6-chapter'); }catch(e){}
+}
+chapters.forEach(function(c){
+  c.querySelector('.ch-head').addEventListener('click', function(){
+    if(c.classList.contains('open')){ closeChapter(c); return; }
+    openChapter(c, false);
+  });
+});
+document.querySelectorAll('[data-goto]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var ch=document.getElementById(b.getAttribute('data-goto'));
+    if(ch) openChapter(ch, true);
+  });
+});
+(function(){
+  var saved=null;
+  try{ saved=localStorage.getItem('v6-chapter'); }catch(e){}
+  if(saved){ var ch=document.getElementById(saved); if(ch && ch.id!=='ch-week') openChapter(ch,false); }
+})();
+
+/* ================= FAQ ================= */
+document.querySelectorAll('#faq-acc .acc-item').forEach(function(item){
+  var btn=item.querySelector('.acc-q');
+  btn.addEventListener('click', function(){
+    var was=item.classList.contains('open');
+    document.querySelectorAll('#faq-acc .acc-item').forEach(function(it){
+      it.classList.remove('open'); it.querySelector('.pm').textContent='+';
+    });
+    if(!was){ item.classList.add('open'); btn.querySelector('.pm').textContent='–'; }
+  });
+});
+
+/* ================= OPT-IN (mailto, nothing stored) ================= */
+document.getElementById('optin-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var email=document.getElementById('optin-email').value;
+  var subject=encodeURIComponent('The free Sunday Drop');
+  var body=encodeURIComponent('Please add this address to the free Sunday Drop email list: '+email);
+  window.location.href='mailto:Transactionactionnetwork@gmail.com?subject='+subject+'&body='+body;
+});
+
+/* ================= PRINT AREA (browser print shows the sheet only) ================= */
+function refreshPrintArea(){
+  var area=document.getElementById('print-area');
+  if(!area) return;
+  area.innerHTML='';
+  var clone=document.getElementById('the-sheet').cloneNode(true);
+  clone.removeAttribute('id');
+  area.appendChild(clone);
+}
+refreshPrintArea();
+
+/* ================= SCORER (v5 logic, unchanged) ================= */
+function money(n){ return '$'+n.toFixed(2); }
+function runScorer(){
+  var shelf=parseFloat(document.getElementById('s-shelf').value)||0;
+  var pay=parseFloat(document.getElementById('s-pay').value)||0;
+  var eb=parseFloat(document.getElementById('s-eb').value)||0;
+  var net=Math.max(0, pay-eb);
+  var pct=shelf>0?Math.round((net/shelf)*100):0;
+  var save=Math.max(0, shelf-net);
+  document.getElementById('s-oop').textContent=money(net);
+  document.getElementById('s-pct').textContent=pct+'%';
+  document.getElementById('s-save').textContent=money(save);
+  var under=shelf>0&&(net/shelf)<=0.5;
+  var v=document.getElementById('s-verdict');
+  if(LANG==='en'){ v.textContent = under ? EN_CACHE['sc_verdict_under'].replace(/<[^>]+>/g,'') : RES.en.verdict_over; }
+  else { v.textContent = under ? (dict()['sc_verdict_under']||'') : res().verdict_over; }
+}
+['s-shelf','s-coupon','s-pay','s-eb'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', runScorer);
+});
+
+/* ================= QUIZ (v5 logic, unchanged) ================= */
+(function(){
+  var answers={stores:[],goal:null,freq:null,pay:null,level:null};
+  var steps=Array.prototype.slice.call(document.querySelectorAll('.quiz-step'));
+  var bar=document.getElementById('qbar');
+  var current=0, hasResult=false;
+  function show(i){
+    current=i;
+    steps.forEach(function(s,idx){ s.classList.toggle('on', idx===i); });
+    bar.style.width=(i>=5?100:(i/5)*100)+'%';
+  }
+  document.querySelectorAll('.opts').forEach(function(group){
+    var key=group.getAttribute('data-q');
+    var single=group.getAttribute('data-single')==='1';
+    group.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var val=btn.getAttribute('data-val');
+        if(single){
+          group.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('sel'); });
+          btn.classList.add('sel'); answers[key]=val;
+        } else {
+          if(val==='Not sure yet'){
+            group.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('sel'); });
+            btn.classList.add('sel'); answers.stores=['CVS'];
+          } else {
+            var unsure=group.querySelector('[data-val="Not sure yet"]');
+            if(unsure) unsure.classList.remove('sel');
+            btn.classList.toggle('sel');
+            answers.stores=Array.prototype.slice.call(group.querySelectorAll('.opt.sel')).map(function(b){ return b.getAttribute('data-val'); });
+          }
+        }
+      });
+    });
+  });
+  function answered(i){
+    if(i===0) return answers.stores.length>0;
+    if(i===1) return !!answers.goal;
+    if(i===2) return !!answers.freq;
+    if(i===3) return !!answers.pay;
+    if(i===4) return !!answers.level;
+    return true;
+  }
+  document.querySelectorAll('[data-next]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(!answered(current)){
+        var q=steps[current].querySelector('.quiz-q');
+        var old=q.textContent;
+        q.textContent=res().pick_first;
+        setTimeout(function(){ q.textContent=old; },1600);
+        return;
+      }
+      if(current===4){ buildResult(); show(5); } else show(current+1);
+    });
+  });
+  document.querySelectorAll('[data-back]').forEach(function(btn){
+    btn.addEventListener('click', function(){ show(Math.max(0,current-1)); });
+  });
+  document.getElementById('r-retake').addEventListener('click', function(){ show(0); });
+  document.getElementById('r-compare').addEventListener('click', function(){
+    var first=document.querySelector('#ch-packages .pkg');
+    if(first) first.scrollIntoView({block:'center'});
+  });
+  function fill(tpl,map){ var out=tpl; Object.keys(map).forEach(function(k){ out=out.split('{'+k+'}').join(map[k]); }); return out; }
+  function buildResult(){
+    hasResult=true;
+    var R=res();
+    var stores=answers.stores.length?answers.stores:['CVS'];
+    var multi=stores.length>1;
+    var tierKey, term;
+    if(answers.freq==='once'){ tierKey='tier_once'; term=R.term_once; }
+    else if(answers.pay==='never'){ tierKey='tier_lifetime'; term=R.term_never; }
+    else if(answers.pay==='value'){ tierKey='tier_annual'; term=R.term_value; }
+    else { tierKey='tier_monthly'; term=R.term_monthly; }
+    var tier=R[tierKey];
+    var storeLabel=stores.join(' + ');
+    var name=(multi&&answers.freq!=='once')?fill(R.name_bundle,{tier:tier}):fill(R.name_single,{store:storeLabel,tier:tier});
+    var why=[];
+    why.push(multi?fill(R.why_multi,{n:stores.length,stores:storeLabel}):fill(R.why_single,{store:stores[0]}));
+    if(answers.goal==='save') why.push(R.why_save);
+    if(answers.goal==='resell') why.push(R.why_resell);
+    if(answers.goal==='both') why.push(R.why_both);
+    if(answers.freq==='once') why.push(R.why_once);
+    if(answers.freq==='few') why.push(R.why_few);
+    if(answers.freq==='weekly') why.push(R.why_weekly);
+    if(answers.pay==='never'&&answers.freq!=='once') why.push(R.why_never);
+    if(answers.pay==='value'&&answers.freq!=='once') why.push(R.why_value);
+    if(answers.level==='new') why.push(R.why_new);
+    if(answers.level==='reseller') why.push(R.why_reseller);
+    var pending=stores.filter(function(s){ return s==='Walgreens'||s==='Dollar General'; });
+    if(pending.length){
+      var joined=pending.join(R.and);
+      why.push(fill(R.why_pending,{stores:joined,s:pending.length>1?R.pending_p:R.pending_s,join:pending.length>1?R.join_many:R.join_one,launch:pending.length>1?R.launch_many:R.launch_one}));
+    }
+    var inc=[];
+    stores.forEach(function(s){
+      if(s==='CVS') inc.push(R.inc_cvs);
+      if(s==='Walgreens') inc.push(R.inc_wal);
+      if(s==='Dollar General') inc.push(R.inc_dg);
+    });
+    inc.push(R.inc_scorer);
+    if(answers.freq==='once') inc.push(R.inc_current);
+    else if(tierKey==='tier_lifetime') inc.push(R.inc_fresh_life);
+    else inc.push(fill(R.inc_fresh,{tier:tier.toLowerCase()}));
+    if(multi&&tierKey==='tier_lifetime') inc.push(R.inc_future);
+    document.getElementById('r-name').textContent=name;
+    document.getElementById('r-term').textContent=term+R.term_suffix;
+    var isBundle=(multi&&answers.freq!=='once');
+    var joinUrl=isBundle?'https://whop.com/department-store-discounts/multi-store-bundle-waitlist':(tierKey==='tier_once'?'https://whop.com/department-store-discounts/cvs-week-pass':(tierKey==='tier_lifetime'?'https://whop.com/department-store-discounts/cvs-lifetime':(tierKey==='tier_annual'?'https://whop.com/department-store-discounts/cvs-annual':'https://whop.com/department-store-discounts/cvs-monthly')));
+    var joinEl=document.getElementById('r-join');
+    if(joinEl){ joinEl.setAttribute('href', joinUrl); var jd=dict(); var jlbl; if(LANG==='en'){ jlbl=isBundle?(EN_CACHE['join_wait']||'Join the waitlist'):(EN_CACHE['join']||'Join'); } else { jlbl=isBundle?(jd['join_wait']||'Join the waitlist'):(jd['join']||'Join'); } joinEl.textContent=String(jlbl).replace(/<[^>]+>/g,''); }
+    var whyEl=document.getElementById('r-why'); whyEl.innerHTML='';
+    why.forEach(function(w){ var li=document.createElement('li'); li.textContent=w; whyEl.appendChild(li); });
+    var incEl=document.getElementById('r-inc'); incEl.innerHTML='';
+    inc.forEach(function(w){ var li=document.createElement('li'); li.textContent=w; incEl.appendChild(li); });
+  }
+  window.__rerenderResult=function(){ if(hasResult&&current===5) buildResult(); };
+})();
+
+/* ================= INIT LANGUAGE ================= */
+(function(){
+  var lang=null;
+  try{ lang=new URLSearchParams(window.location.search).get('lang'); }catch(e){}
+  if(!lang){ try{ lang=localStorage.getItem('dsd-lang'); }catch(e){} }
+  setLang(lang||'en', false);
+  runScorer();
+})();
+</script>
+</body>
+</html>

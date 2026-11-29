@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  discounts-tan-pipeline:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: discounts-tan-pipeline
+    restart: "no"
+    env_file:
+      - ../.env
+    volumes:
+      - ../output:/app/output
+      - ../data/deals:/app/data/deals
+      - ../logs:/app/logs
+    command: ["run-weekly"]
+
+  # Optional cron worker service that keeps running on VPS
+  discounts-tan-scheduler:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: discounts-tan-scheduler
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    volumes:
+      - ../output:/app/output
+      - ../data/deals:/app/data/deals
+      - ../logs:/app/logs
+    entrypoint: ["/bin/sh", "-c"]
+    # Sleeps and triggers weekly run on Sunday 06:00 AM UTC
+    command:
+      - |
+        echo "0 6 * * 0 cd /app && python3 python/cli.py run-weekly >> /app/logs/cron.log 2>&1" > /etc/cron.d/weekly-roll
+        chmod 0644 /etc/cron.d/weekly-roll
+        crontab /etc/cron.d/weekly-roll
+        echo "Discounts-TAN VPS scheduler started. Next run scheduled for Sunday 06:00 UTC."
+        cron -f
