@@ -171,6 +171,10 @@ def cmd_run_weekly(args):
     print("🎉 WEEKLY PIPELINE COMPLETED SUCCESSFULLY!")
     print("="*65 + "\n")
 
+def cmd_serve(args):
+    from python.pipeline.server import run_server
+    run_server(host=args.host, port=args.port)
+
 def main():
     parser = argparse.ArgumentParser(
         description="Discounts-TAN Automation Pipeline CLI",
@@ -211,6 +215,12 @@ def main():
     p_run.add_argument("--recipient", type=str, default=None, help="Recipient email address")
     p_run.add_argument("--dry-run", action="store_true", help="Dry run mode (local export)")
     p_run.set_defaults(func=cmd_run_weekly)
+
+    # serve (REST API server for Muse AI, frontend widgets, webhooks)
+    p_serve = subparsers.add_parser("serve", help="Run HTTP/REST API server for Muse AI and webhooks")
+    p_serve.add_argument("--host", type=str, default="0.0.0.0", help="Binding host")
+    p_serve.add_argument("--port", type=int, default=8000, help="Port to listen on")
+    p_serve.set_defaults(func=cmd_serve)
 
     args = parser.parse_args()
     args.func(args)
