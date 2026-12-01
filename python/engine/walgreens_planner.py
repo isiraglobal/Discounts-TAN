@@ -457,7 +457,7 @@ def plan_walgreens_roll(
                 "earn_rr_store",
                 "earn_wcb",
             ]:
-                if k in d and (not isinstance(d[k], (int, float)) or math.isnan(d[k]) or d[k] < 0):
+                if k in d and (not isinstance(d[k], (int, float)) or not math.isfinite(d[k]) or d[k] < 0):
                     raise ValueError(f"invalid deal value for {k}: {d[k]}")
             deals.append(WalgreensDeal.from_dict(d))
         elif isinstance(d, WalgreensDeal):
@@ -471,7 +471,7 @@ def plan_walgreens_roll(
                 "earn_wcb",
             ]:
                 v = getattr(d, k)
-                if not isinstance(v, (int, float)) or math.isnan(v) or v < 0:
+                if not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0:
                     raise ValueError(f"invalid deal value for {k}: {v}")
             deals.append(d)
         else:
